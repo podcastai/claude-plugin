@@ -34,7 +34,7 @@ Read the words around it with `get_episode_transcript` before you recommend it. 
 - Ask for the shape if the user hasn't said: portrait for Shorts, Reels and TikTok, square, or landscape.
 - If `list_clips` shows the video is ready in the shape the user needs, and you didn't trim it, use that one. If it failed, tell the user, and ask before you make it again.
 - Trim first. The video is made from the times saved now.
-- If you trimmed a Short that already had its video, that video still shows the old times. Ask, then call `make_clip_video` with the shape auto, which makes it again.
+- If you trimmed a Short that already had its video, it needs a new one for the new times. Ask, then call `make_clip_video` with the shape auto.
 - Call `make_clip_video` only when the user asks for the video. It uses the workspace's video allowance.
 - It takes a minute or two. Say it is ready only when `list_clips` shows it.
 
