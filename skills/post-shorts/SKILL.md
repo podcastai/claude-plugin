@@ -1,6 +1,6 @@
 ---
 name: post-shorts
-description: Posts or schedules a podcast's Shorts to YouTube, Instagram, X or LinkedIn from PodcastAI, with the user's own yes. Use when the user wants to post, share or schedule a clip or Short, check whether one went out, or cancel one that is scheduled.
+description: Posts or schedules a podcast's Shorts to YouTube, Instagram, X or LinkedIn from PodcastAI, with the user's own yes. Use when the user wants to post, share or schedule a clip or Short, check whether one went out, or cancel one that is scheduled. For TikTok, it says where to post it in PodcastAI.
 ---
 
 # Post Shorts
@@ -9,40 +9,49 @@ Anyone may see a post, and PodcastAI can't take one back. So the user always giv
 
 PodcastAI's tools call Shorts clips. Say "Shorts" to the user.
 
-## 1. See Where It Stands
+- If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/ai-apps/connect
+- If there are PodcastAI tools but not `post_clip`, this connection may not post. Call `get_key_info` and tell the user what it says about allowing more. You can still suggest the words and the times.
+- Never post another way.
 
-- Find the Short with `list_clips`, then call `get_clip_posts` for it.
-- It shows the words for each platform, what is already posted or scheduled, and which accounts are connected.
+## 1. See Where Each One Stands
+
+- Find the Shorts with `list_clips`. The best one is number 1.
+- Call `get_clip_posts` for each one the user wants to post. It shows the words, the state and the account for each platform.
+- If a Short is already posted on a platform, say so and don't post it there again. It can still go to the others. If a post failed, tell the user why.
 - If an account isn't connected, give the user the link from the answer. Only they can connect it.
-- If the Short has no video yet, it needs one first. Ask before you call `make_clip_video`.
-- If these tools aren't there, this connection may not post. Call `get_key_info` and tell the user what it says about allowing more.
+- If an account's name doesn't match the show, point it out.
+- If a Short has no video, or its video failed, it needs one first. Ask before you call `make_clip_video`: it takes a minute or two and uses the workspace's video allowance. Use portrait for Shorts and Reels.
 
 ## 2. Settle the Words
 
-- Show the user the words for each platform they want.
-- If there are none, write them yourself from the transcript, or call `write_clip_posts` if the user wants PodcastAI to. That uses the workspace's AI allowance.
-- Say only what the Short really says. On X, each paragraph is one post, at most 280 characters.
+- Check the words PodcastAI already wrote against the passages of `get_episode_transcript` that the Short covers, with one that began just before it starts. Fix a quote nobody said, or a name the transcript doesn't give, before you show them.
+- If a Short has no words at all, `write_clip_posts` has to run first. It uses the workspace's AI allowance, so ask.
+- On X, each paragraph is one post, at most 280 characters. Shorten any that are longer.
+- Send words you changed as `text`, and a new YouTube title as `title`. Without them, PodcastAI posts the words it has.
+- For YouTube only: a post is public unless the user chose something else. Ask if the video is made for children, or shows realistic people, places or events that AI made or changed.
 
 ## 3. Settle the Time
 
 - Post now only if the user said now.
 - To schedule, you need a date, a time and a time zone. If the zone isn't clear, ask.
 - Send the time with its offset, such as 2027-01-15T09:00:00-05:00. A time with no offset is read as UTC.
-- For several Shorts, show the whole plan as a table first: Short, platform, day and time.
+
+Then show it all in one message: a table with the Short, the platform, the account, the day and the time, then the full words under it, then every question you have.
 
 ## 4. Ask PodcastAI to Post It
 
-1. Call `post_clip` once for each Short on each platform.
-2. PodcastAI shows the user the post and asks for the yes. Never answer for them.
-3. If the tool gives you a link, give the user the link and stop. Don't call it again.
-4. If they say no or close the question, nothing was posted. Don't ask again unless they bring it up.
+1. Tell the user how many times PodcastAI will ask: once for each Short on each platform. They check the box each time. With the box empty, nothing is posted.
+2. Call `post_clip` for one post at a time, and wait for each answer. Never answer for the user.
+3. If the tool gives you a link, this app can't show the question. Give the user the link and your plan, and don't call it again for the others.
+4. If they say no, close the question or leave the box empty, that one wasn't posted. Don't ask for it again unless they bring it up. If more are left, ask whether to go on.
 5. If the answer isn't clear, never post it again. Check with `get_clip_posts` first.
 
-TikTok asks its own questions for every post, so it is posted in PodcastAI, not here.
+TikTok asks its own questions for every post, so it is posted in PodcastAI, not here. Give the user the link to the episode.
 
 ## 5. Say What Happened
 
 - Say it is posted or scheduled only when the tool says so, with the account, the time and the link if there is one.
+- Scheduled is not posted. To see if one went out, call `get_clip_posts`.
 - A Short with a post waiting can't be trimmed or made again until the post goes out or is canceled.
 - To cancel a scheduled post, call `cancel_clip_post`. It can't remove one that is already out.
 

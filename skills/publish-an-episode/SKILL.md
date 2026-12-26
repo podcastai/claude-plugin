@@ -10,10 +10,10 @@ Listeners see the result, so the user always gives the final yes, to PodcastAI i
 ## 1. Check It Is Ready
 
 - Find the episode with `list_episodes`. If more than one could be meant, ask which.
-- Call `get_episode`. Look for its audio, title, description and number.
+- Call `get_episode`. Look for its audio, title, description, language and explicit flag, and its number if the show uses them.
 - If it has no audio, it can't be published. Give the user the link to add it in PodcastAI.
 - If PodcastAI is still working on it, `get_job` says so. Tell the user before you go on.
-- If something is missing or looks like a placeholder, tell the user. Let them decide.
+- If something is missing, looks wrong or looks like a placeholder, tell the user. Let them decide.
 
 ## 2. Settle the Time
 

@@ -27,9 +27,15 @@ Go from finished episode to published show, just by asking. Claude finds your be
 ## You Stay in Control
 
 - You choose one workspace and what Claude may do there, from viewing only to publishing and posting.
-- PodcastAI asks you before an episode is published or a Short is posted.
-- Claude can never do more than you can do in that workspace.
+- PodcastAI asks you before an episode is published or a Short is posted. If you don't check its box, nothing happens.
+- Claude can never do more than you can do in that workspace. If your role can't publish, neither can Claude.
 - You can disconnect Claude at any time in PodcastAI.
+
+## What This Plugin Connects To
+
+- It connects to one place: PodcastAI, at `https://app.podcastai.com`. You sign in there, and the plugin holds no password or key.
+- PodcastAI gets what Claude sends it to do your work, such as a new title, a search in a transcript or the words of a post. Your posts go to the social accounts you connected in PodcastAI.
+- Everything else in the plugin is written guides. It runs no code on your computer.
 
 ## Get Started
 

@@ -7,25 +7,33 @@ description: Takes one finished podcast episode in PodcastAI from audio to launc
 
 One episode, start to finish. For a single step, such as only the title, use that step's own skill.
 
-## 1. See What Is Left
+If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/ai-apps/connect
 
-- Find the episode with `list_episodes`. If more than one could be meant, ask which.
-- Call `get_episode`, `get_job` and `list_clips`.
-- If it has no audio, stop and give the user the link to add it in PodcastAI.
-- If the transcript isn't ready, say so. The words and the Shorts both need it.
-- Tell the user what is done and what is left, as a short list. Skip what is done. Ask what they want to leave out, and when it should go out.
+## 1. Look First, Then Ask Once
+
+- If the user hasn't named a show, call `list_shows`. If there is more than one, ask which.
+- Find the episode with `list_episodes`, and use its handle from then on. For "my latest" or "my new episode", take the newest draft that has audio, say which one you took, and go on. If other drafts look like the same recording, name them in your message and ask there.
+- Call `get_key_info`, `get_episode`, `get_job` and `list_clips`. If there are Shorts and you have `get_clip_posts`, call it for number 1, to see which accounts are connected.
+- If it has no audio, stop and give the user the link to add it in PodcastAI. If the transcript isn't ready, say so: the words and the Shorts both need it.
+- Read the transcript with `get_episode_transcript`. Look for things the user may not want to send out: old news, another show's name, swearing when the episode isn't marked explicit, or the wrong language.
+
+Then send one message with:
+
+1. what is done and what is left, as a short list. PodcastAI writes a first title, description and chapters itself, so they are done only when the user is happy with them;
+2. anything you found that they should know first;
+3. any step this connection can't do, and any account that isn't connected or whose name doesn't match the show;
+4. your plan, and your questions: when it should go out, and what to leave out.
 
 ## 2. Take the Steps in Order
 
 1. **The words.** Follow the write-episode-details skill. Save only what the user agrees to.
-2. **The Shorts.** Follow the pick-and-trim-shorts skill. Suggest up to three, and make the videos the user asks for.
+2. **The Shorts.** Follow the pick-and-trim-shorts skill. Suggest up to three, and ask once for the choice and the videos together.
 3. **The episode.** Follow the publish-an-episode skill. PodcastAI asks the user for the yes.
-4. **The posts.** Follow the post-shorts skill. Suggest times after the episode is out, so people can go and listen.
+4. **The posts.** First check with `get_episode` that the episode is published or scheduled. If it isn't, stop here and tell the user what is left. If it is, follow the post-shorts skill, with times after the episode is out.
 
-- Finish one step before you start the next.
 - A yes to one step is not a yes to the next one.
-- While a video is being made, carry on with a step that doesn't need it.
-- If this connection can't do a step, say which one and go on. `get_key_info` says how the user can allow more.
+- While a video is being made, go on with a step that doesn't need it.
+- If this connection can't do a step, say which one, give the user the link to do it in PodcastAI, and go on with the steps that don't need it. `get_key_info` says how the user can allow more. Never get around it another way.
 
 ## 3. Finish
 

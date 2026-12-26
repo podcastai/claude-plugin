@@ -15,5 +15,8 @@
   "termsOfServiceUrl": "https://podcastai.com/terms",
   "icon": "./assets/logo.png",
   "license": "MIT",
-  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"]
+  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"],
+  "network": {
+    "hosts": ["app.podcastai.com"]
+  }
 }
