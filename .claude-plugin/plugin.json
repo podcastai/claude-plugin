@@ -1,0 +1,19 @@
+{
+  "name": "podcastai",
+  "displayName": "PodcastAI",
+  "version": "1.0.0",
+  "description": "Make Shorts, post to social, and publish your podcast. Claude finds your best moments, turns them into vertical Shorts with captions, writes your title, chapters and show notes from what was really said, and publishes when you say yes.",
+  "author": {
+    "name": "PodcastAI",
+    "email": "help@podcastai.com",
+    "url": "https://podcastai.com"
+  },
+  "homepage": "https://podcastai.com",
+  "documentationUrl": "https://podcastai.com/docs/help/ai-apps/connect",
+  "supportUrl": "https://podcastai.com/docs/help",
+  "privacyPolicyUrl": "https://podcastai.com/privacy",
+  "termsOfServiceUrl": "https://podcastai.com/terms",
+  "icon": "./assets/logo.png",
+  "license": "MIT",
+  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"]
+}
