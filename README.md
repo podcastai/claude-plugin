@@ -9,6 +9,7 @@ Go from finished episode to published show, just by asking. Claude finds your be
 - "My latest episode is ready. Get it out."
 - "Find the best moments in my latest episode and make vertical Shorts."
 - "Post the top Short to Instagram tomorrow at 9 AM."
+- "Spread this episode's Shorts over the next two weeks on YouTube and Instagram."
 - "Write a stronger title, chapters and show notes, then schedule the episode for Monday."
 - "Where did my guest talk about raising money? Give me the best quote."
 - "Look at my top episodes and suggest what I should record next."
@@ -20,7 +21,7 @@ Go from finished episode to published show, just by asking. Claude finds your be
 | Launch an Episode | Takes one finished episode through its words, its Shorts, its publish date and its posts. |
 | Write Episode Details | Writes the title, description, key points and chapters from the transcript, with exact quotes. |
 | Pick and Trim Shorts | Finds the moments worth sharing, trims them to whole sentences and makes the videos. |
-| Post Shorts | Posts or schedules Shorts to your connected YouTube, Instagram, X and LinkedIn accounts. |
+| Post Shorts | Posts or schedules Shorts to your connected YouTube, Instagram, X and LinkedIn accounts, one at a time or a whole batch over weeks. |
 | Publish an Episode | Checks that an episode is ready, then publishes or schedules it. |
 | Review Podcast Performance | Reads your downloads and top episodes, and suggests what to record next. |
 
@@ -28,6 +29,7 @@ Go from finished episode to published show, just by asking. Claude finds your be
 
 - You choose one workspace and what Claude may do there, from viewing only to publishing and posting.
 - PodcastAI asks you before an episode is published or a Short is posted. If you don't check its box, nothing happens.
+- For a batch of Shorts, you see every post on one page in PodcastAI. Nothing is scheduled until you press Schedule.
 - Claude can never do more than you can do in that workspace. If your role can't publish, neither can Claude.
 - You can disconnect Claude at any time in PodcastAI.
 

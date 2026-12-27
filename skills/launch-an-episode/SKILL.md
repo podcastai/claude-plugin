@@ -29,7 +29,7 @@ Then send one message with:
 1. **The words.** Follow the write-episode-details skill. Save only what the user agrees to.
 2. **The Shorts.** Follow the pick-and-trim-shorts skill. Suggest up to three, and ask once for the choice and the videos together.
 3. **The episode.** Follow the publish-an-episode skill. PodcastAI asks the user for the yes.
-4. **The posts.** First check with `get_episode` that the episode is published or scheduled. If it isn't, stop here and tell the user what is left. If it is, follow the post-shorts skill, with times after the episode is out.
+4. **The posts.** First check with `get_episode` that the episode is published or scheduled. If it isn't, stop here and tell the user what is left. If it is, follow the post-shorts skill, with times after the episode is out. For several Shorts, make one plan, so the user says yes once.
 
 - A yes to one step is not a yes to the next one.
 - While a video is being made, go on with a step that doesn't need it.

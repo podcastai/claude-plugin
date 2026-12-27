@@ -19,7 +19,7 @@ Listeners see the result, so the user always gives the final yes, to PodcastAI i
 
 - Publish now only if the user said now.
 - To schedule, you need a date, a time and a time zone. If the zone isn't clear, ask.
-- Send the time with its offset, such as 2027-01-15T09:00:00-05:00. A time with no offset is read as UTC.
+- Send the time with its offset, such as 2027-01-15T09:00:00-05:00. Pass time_zone too, such as America/New_York: PodcastAI shows the user the time in it.
 
 ## 3. Ask PodcastAI to Do It
 
