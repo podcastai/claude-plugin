@@ -10,7 +10,7 @@ Connect PodcastAI to Claude to prepare, publish and promote your podcast. Ask Cl
 
 Claude walks you through the entire release. You decide what gets published and when.
 
-![A two-week schedule in Claude: 28 posts for YouTube and Instagram, with a Review and Schedule button](assets/schedule.png)
+![A two-week schedule in Claude: 28 posts for YouTube and Instagram, with a Review and Schedule button](assets/schedule.webp)
 
 ## What you can do
 
@@ -18,13 +18,13 @@ Claude walks you through the entire release. You decide what gets published and 
 
 Find compelling moments in your conversations, refine where each clip starts and ends, and create captioned vertical videos. Audio-only episodes get audiograms instead.
 
-![A captioned Short in Claude with its Instagram post, an Edit button and a Post to Instagram button](assets/short.png)
+![A captioned Short in Claude with its Instagram post, an Edit button and a Post to Instagram button](assets/short.webp)
 
 ### Publish your podcast
 
 Generate episode titles, descriptions, chapters and show notes from your transcript. Review the details, then publish immediately or schedule a release.
 
-![An episode in Claude, ready to publish, with its chapters and description](assets/episode.png)
+![An episode in Claude, ready to publish, with its chapters and description](assets/episode.webp)
 
 ### Manage your social calendar
 
