@@ -41,11 +41,14 @@ Then show it all in one message: a table with the Short, the platform, the accou
 
 ## 4. Ask PodcastAI to Post It
 
-1. Tell the user how many times PodcastAI will ask: once for each Short on each platform. They check the box each time. With the box empty, nothing is posted.
-2. Call `post_clip` for one post at a time, and wait for each answer. Never answer for the user.
+1. Tell the user how many times they will say yes: once for each Short on each platform.
+2. Call `post_clip` for one post at a time. One of two things happens:
+   - The post appears in the chat with its own button. Nothing is posted yet. The user checks it, chooses who can see it on YouTube, and presses the button. Stop there and wait for them. Never press it for them.
+   - PodcastAI opens a form. The user checks its box to say yes. With the box empty, nothing is posted. Never answer it for them.
 3. If the tool gives you a link, this app can't show the question. Give the user the link and your plan, and don't call it again for the others.
-4. If they say no, close the question or leave the box empty, that one wasn't posted. Don't ask for it again unless they bring it up. If more are left, ask whether to go on.
-5. If the answer isn't clear, never post it again. Check with `get_clip_posts` first.
+4. If they say no, close the form or leave the box empty, that one wasn't posted. Don't ask for it again unless they bring it up. If more are left, ask whether to go on.
+5. When the user says they pressed the button, or the answer isn't clear, check with `get_clip_posts`. Never post it again before that.
+6. If the button is blocked or doesn't work, and the user asks for a form, call `post_clip_with_form` if you have it.
 
 TikTok asks its own questions for every post, so it is posted in PodcastAI, not here. Give the user the link to the episode.
 

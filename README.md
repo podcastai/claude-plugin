@@ -28,7 +28,7 @@ Go from finished episode to published show, just by asking. Claude finds your be
 ## You Stay in Control
 
 - You choose one workspace and what Claude may do there, from viewing only to publishing and posting.
-- PodcastAI asks you before an episode is published or a Short is posted. If you don't check its box, nothing happens.
+- PodcastAI asks you before an episode is published. A Short is posted only when you press its button in the chat or check the box in PodcastAI's form.
 - For a batch of Shorts, you see every post on one page in PodcastAI. Nothing is scheduled until you press Schedule.
 - Claude can never do more than you can do in that workspace. If your role can't publish, neither can Claude.
 - You can disconnect Claude at any time in PodcastAI.
