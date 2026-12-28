@@ -33,7 +33,7 @@ PodcastAI's tools call Shorts clips. Say "Shorts" to the user.
 
 ## 3. Settle the Time
 
-- Post now only if the user said now.
+- If the user gave no time and `post_clip` shows a preview, make it for now. Nothing goes out until they press its button. Without a preview, post now only if the user said now.
 - To schedule, you need a date, a time and a time zone. If the zone isn't clear, ask.
 - Send the time with its offset, such as 2027-01-15T09:00:00-05:00. Pass time_zone too, such as America/New_York: PodcastAI shows the user the time in it.
 
