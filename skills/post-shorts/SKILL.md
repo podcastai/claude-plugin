@@ -78,7 +78,7 @@ TikTok asks its own questions for every post, so it is posted in PodcastAI, not 
 1. Do section 1 for a few of the Shorts, and section 2 for any whose words need a fix. The plan uses the words saved in PodcastAI, so the user changes those there.
 2. Settle the platforms, the first day, the time of day, the time zone and how long to spread them. Ask only for what the user didn't say. For two weeks, pass 14 in over_days.
 3. Call `plan_clip_posts` once for each episode. Leave clips out for all of them, or pass them in the order to post.
-4. Give the user the link, the first and last day, and how many posts there are. Name every post that was left out, and why.
+4. If the plan shows as a card in the chat, don't list the posts again: its button opens the page. If it doesn't, give the user the link, the first and last day, and how many posts there are. Either way, name every post that was left out, and why.
 5. Say that nothing is scheduled until they press Schedule. The link works for 24 hours, and only for them. You can't press it for them.
 6. When they say they pressed it, call `get_clip_plans` to check, then say what is scheduled.
 

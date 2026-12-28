@@ -14,7 +14,7 @@ If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to
 - If the user hasn't named a show, call `list_shows`. If there is more than one, ask which.
 - Find the episode with `list_episodes`, and use its handle from then on. For "my latest" or "my new episode", take the newest draft that has audio, say which one you took, and go on. If other drafts look like the same recording, name them in your message and ask there.
 - Call `get_key_info`, `get_episode`, `get_job` and `list_clips`. If there are Shorts and you have `get_clip_posts`, call it for number 1, to see which accounts are connected.
-- If it has no audio, stop and give the user the link to add it in PodcastAI. If the transcript isn't ready, say so: the words and the Shorts both need it.
+- If it has no audio, ask for a web link to the file itself, one that anyone with the link can open, and call `add_episode_audio` if you have it. PodcastAI asks the user before it gets the file. If there is no link, give the user the page to add the file in PodcastAI. Then stop until it is in: `get_job` says when. If the transcript isn't ready, say so: the words and the Shorts both need it.
 - Read the transcript with `get_episode_transcript`. Look for things the user may not want to send out: old news, another show's name, swearing when the episode isn't marked explicit, or the wrong language.
 
 Then send one message with:
