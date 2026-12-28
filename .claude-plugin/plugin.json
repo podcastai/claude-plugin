@@ -2,7 +2,7 @@
   "name": "podcastai",
   "displayName": "PodcastAI",
   "version": "1.0.0",
-  "description": "Make Shorts, post to social, and publish your podcast. Claude finds your best moments, turns them into vertical Shorts with captions, writes your title, chapters and show notes from what was really said, and publishes when you say yes.",
+  "description": "Turn one podcast episode into weeks of content. Create captioned Shorts, write show notes, publish your podcast, and schedule posts across YouTube, Instagram, LinkedIn, and X, directly from Claude.",
   "author": {
     "name": "PodcastAI",
     "email": "help@podcastai.com",
@@ -16,5 +16,16 @@
   "termsOfServiceUrl": "https://podcastai.com/terms",
   "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
-  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"]
+  "keywords": [
+    "podcasting",
+    "shorts",
+    "clips",
+    "captions",
+    "social media",
+    "content repurposing",
+    "show notes",
+    "chapters",
+    "publishing",
+    "analytics"
+  ]
 }

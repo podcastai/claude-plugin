@@ -1,52 +1,71 @@
 # PodcastAI
 
-**Make Shorts, post to social, and publish your podcast.**
+**Turn one podcast episode into weeks of content.**
 
-Go from finished episode to published show, just by asking. Claude finds your best moments, makes them into vertical Shorts with captions, and posts or schedules them to YouTube, Instagram, X and LinkedIn. It writes your title, chapters and show notes from what was really said, publishes the episode when you say yes, and shows you which episodes your listeners play most.
+Connect PodcastAI to Claude to prepare, publish and promote your podcast. Ask Claude to find the strongest moments in an interview, create captioned vertical clips, write your show notes and plan your social calendar.
 
-## Try Asking
+## See what's possible
 
-- "My latest episode is ready. Get it out."
-- "Find the best moments in my latest episode and make vertical Shorts."
-- "Post the top Short to Instagram tomorrow at 9 AM."
-- "Spread this episode's Shorts over the next two weeks on YouTube and Instagram."
-- "Write a stronger title, chapters and show notes, then schedule the episode for Monday."
-- "Where did my guest talk about raising money? Give me the best quote."
-- "Look at my top episodes and suggest what I should record next."
+> "Get my latest episode ready for Monday. Write the show notes, make Shorts from the best moments and plan two weeks of posts for YouTube and Instagram."
 
-## What Claude Learns
+Claude walks you through the entire release. You decide what gets published and when.
 
-| Skill | What it does |
-|---|---|
-| Launch an Episode | Takes one finished episode through its words, its Shorts, its publish date and its posts. |
-| Write Episode Details | Writes the title, description, key points and chapters from the transcript, with exact quotes. |
-| Pick and Trim Shorts | Finds the moments worth sharing, trims them to whole sentences and makes the videos. |
-| Post Shorts | Posts or schedules Shorts to your connected YouTube, Instagram, X and LinkedIn accounts, one at a time or a whole batch over weeks. |
-| Publish an Episode | Checks that an episode is ready, then publishes or schedules it. |
-| Review Podcast Performance | Reads your downloads and top episodes, and suggests what to record next. |
+![A two-week schedule in Claude: 28 posts for YouTube and Instagram, with a Review and Schedule button](assets/schedule.png)
 
-## You Stay in Control
+## What you can do
 
-- You choose one workspace and what Claude may do there, from viewing only to publishing and posting.
-- PodcastAI asks you before an episode is published. A Short is posted only when you press its button in the chat or check the box in PodcastAI's form.
-- For a batch of Shorts, you see every post on one page in PodcastAI. Nothing is scheduled until you press Schedule.
-- Claude can never do more than you can do in that workspace. If your role can't publish, neither can Claude.
-- You can disconnect Claude at any time in PodcastAI.
+### Create Shorts
 
-## What This Plugin Connects To
+Find compelling moments in your conversations, refine where each clip starts and ends, and create captioned vertical videos. Audio-only episodes get audiograms instead.
 
-- It connects to one place: PodcastAI, at `https://app.podcastai.com`. You sign in there, and the plugin holds no password or key.
-- PodcastAI gets what Claude sends it to do your work, such as a new title, a search in a transcript or the words of a post. Your posts go to the social accounts you connected in PodcastAI.
-- Everything else in the plugin is written guides. It runs no code on your computer.
+![A captioned Short in Claude with its Instagram post, an Edit button and a Post to Instagram button](assets/short.png)
 
-## Get Started
+### Publish your podcast
 
-1. Add the plugin.
-2. Connect PodcastAI when Claude asks, and sign in.
-3. Choose your workspace and what Claude may do.
-4. Ask "Which shows can you see in PodcastAI?"
+Generate episode titles, descriptions, chapters and show notes from your transcript. Review the details, then publish immediately or schedule a release.
 
-Works with any paid PodcastAI plan. To post Shorts, choose **Read, Edit, Publish and Post** and connect your social accounts in PodcastAI first.
+![An episode in Claude, ready to publish, with its chapters and description](assets/episode.png)
+
+### Manage your social calendar
+
+Write posts for each platform and schedule Shorts across YouTube, Instagram, LinkedIn and X. Review individual posts, or plan several weeks of content at once.
+
+### Search your conversations
+
+Find exact quotes, revisit something a guest said or locate a specific discussion in an episode's transcript.
+
+### Understand your audience
+
+Explore downloads, top episodes, listening apps and the countries your listeners are in. Discover which topics deserve a follow-up.
+
+## Try asking Claude
+
+- "Find three moments from my latest interview that would make great Shorts."
+- "Where did my latest guest explain how they landed their first customer? Give me the exact quote."
+- "Write a stronger episode title and create timestamped chapters."
+- "Schedule these Shorts across YouTube and Instagram over the next two weeks."
+- "Which episodes performed best in the last 30 days, and what should I record next?"
+
+## You're in control
+
+- Choose which workspace Claude can access and what it can do there. Claude can never do more than your own role allows.
+- Review each episode or post before it goes live. Confirm multi-post schedules in PodcastAI.
+- Revoke access at any time.
+
+## Get started
+
+1. Install the PodcastAI plugin.
+2. Sign in to your PodcastAI account.
+3. Select your workspace and permissions.
+4. Ask Claude to show you your latest episodes.
+
+Requires a paid PodcastAI subscription. To post to social, connect your accounts in PodcastAI and choose **Read, Edit, Publish and Post** when you sign in.
+
+## Your data
+
+- The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, and runs no code on your computer.
+- PodcastAI receives what Claude sends to do your work, such as a new title, a transcript search or the words of a post. Posts you approve go to the social accounts you connected.
+- The rest of the plugin is six written guides for Claude: Launch an Episode, Write Episode Details, Pick and Trim Shorts, Post Shorts, Publish an Episode and Review Podcast Performance.
 
 ## Help
 
@@ -54,4 +73,4 @@ Works with any paid PodcastAI plan. To post Shorts, choose **Read, Edit, Publish
 - [Help Center](https://podcastai.com/docs/help) or help@podcastai.com
 - [Privacy Policy](https://podcastai.com/privacy) and [Terms of Service](https://podcastai.com/terms)
 
-The files in this plugin are under the MIT License. The PodcastAI name and logo are not.
+The files in this plugin are under the MIT License. The PodcastAI name, logo and pictures are not.
