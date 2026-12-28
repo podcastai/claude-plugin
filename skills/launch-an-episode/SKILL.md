@@ -7,7 +7,7 @@ description: Takes one finished podcast episode in PodcastAI from audio to launc
 
 One episode, start to finish. For a single step, such as only the title, use that step's own skill.
 
-If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/ai-apps/connect
+If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/mcp/connect
 
 ## 1. Look First, Then Ask Once
 

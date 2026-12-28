@@ -50,7 +50,7 @@ Works with any paid PodcastAI plan. To post Shorts, choose **Read, Edit, Publish
 
 ## Help
 
-- [Connect Claude to PodcastAI](https://podcastai.com/docs/help/ai-apps/connect)
+- [Connect Claude to PodcastAI](https://podcastai.com/docs/help/mcp/connect)
 - [Help Center](https://podcastai.com/docs/help) or help@podcastai.com
 - [Privacy Policy](https://podcastai.com/privacy) and [Terms of Service](https://podcastai.com/terms)
 

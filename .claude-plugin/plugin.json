@@ -9,7 +9,8 @@
     "url": "https://podcastai.com"
   },
   "homepage": "https://podcastai.com",
-  "documentationUrl": "https://podcastai.com/docs/help/ai-apps/connect",
+  "repository": "https://github.com/podcastai/claude-plugin",
+  "documentationUrl": "https://podcastai.com/docs/help/mcp/connect",
   "supportUrl": "https://podcastai.com/docs/help",
   "privacyPolicyUrl": "https://podcastai.com/privacy",
   "termsOfServiceUrl": "https://podcastai.com/terms",
