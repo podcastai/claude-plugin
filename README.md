@@ -10,8 +10,6 @@ Connect PodcastAI to Claude to prepare, publish and promote your podcast. Ask Cl
 
 Claude walks you through the entire release. You decide what gets published and when.
 
-![A two-week schedule in Claude: 28 posts for YouTube and Instagram, with a Review and Schedule button](assets/schedule.webp)
-
 ## What you can do
 
 ### Create Shorts
