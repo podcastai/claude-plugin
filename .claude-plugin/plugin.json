@@ -13,10 +13,7 @@
   "supportUrl": "https://podcastai.com/docs/help",
   "privacyPolicyUrl": "https://podcastai.com/privacy",
   "termsOfServiceUrl": "https://podcastai.com/terms",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
-  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"],
-  "network": {
-    "hosts": ["app.podcastai.com"]
-  }
+  "keywords": ["podcast", "shorts", "clips", "captions", "show notes", "chapters", "transcripts", "social media", "publishing", "analytics"]
 }
