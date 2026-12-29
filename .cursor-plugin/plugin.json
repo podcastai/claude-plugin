@@ -18,7 +18,7 @@
     "transcripts",
     "analytics"
   ],
-  "logo": ".claude-plugin/icon.png",
+  "logo": "https://raw.githubusercontent.com/podcastai/claude-plugin/986cd4001421478c64d2c6720e7a335472bff7fb/.claude-plugin/icon.png",
   "repository": "https://github.com/podcastai/claude-plugin",
   "mcpServers": ".mcp.json"
 }
