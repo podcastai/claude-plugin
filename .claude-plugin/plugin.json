@@ -1,14 +1,20 @@
 {
   "name": "podcastai",
   "displayName": "PodcastAI",
-  "version": "1.0.5",
+  "version": "1.0.0",
   "description": "Turn one podcast episode into weeks of content. Create captioned Shorts, write show notes, publish your podcast, and schedule posts across YouTube, Instagram, LinkedIn, and X, directly from Claude.",
   "author": {
     "name": "PodcastAI",
     "email": "help@podcastai.com",
     "url": "https://podcastai.com"
   },
+  "homepage": "https://podcastai.com",
+  "repository": "https://github.com/podcastai/claude-plugin",
+  "documentationUrl": "https://podcastai.com/docs/help/mcp/connect",
+  "supportUrl": "https://podcastai.com/docs/help",
   "privacyPolicyUrl": "https://podcastai.com/privacy",
+  "termsOfServiceUrl": "https://podcastai.com/terms",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT",
   "keywords": [
     "podcasting",

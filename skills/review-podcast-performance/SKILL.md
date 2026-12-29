@@ -5,7 +5,7 @@ description: Reads a podcast's downloads, listeners, top episodes, countries and
 
 # Review Podcast Performance
 
-If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop. The plugin README has the setup guide under Help.
+If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/mcp/connect
 
 ## 1. Get the Numbers
 

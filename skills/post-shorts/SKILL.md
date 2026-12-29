@@ -9,7 +9,7 @@ Anyone may see a post, and PodcastAI can't take one back. So the user always giv
 
 PodcastAI's tools call Shorts clips. Say "Shorts" to the user.
 
-- If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop. The plugin README has the setup guide under Help.
+- If there are no PodcastAI tools here, PodcastAI isn't connected. Ask the user to connect it and sign in, then stop: https://podcastai.com/docs/help/mcp/connect
 - If there are PodcastAI tools but not `post_clip`, this connection may not post. Call `get_key_info` and tell the user what it says about allowing more. You can still suggest the words and the times.
 - Never post another way.
 - One post: follow sections 1 to 6. More than one Short or platform on a schedule: use section 7 if you have `plan_clip_posts`, so the user says yes once, not many times.
