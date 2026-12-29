@@ -55,6 +55,14 @@ Explore downloads, top episodes, listening apps and the countries your listeners
 
 Requires a paid PodcastAI subscription. To post to social, connect your accounts in PodcastAI and choose **Read, Edit, Publish and Post** when you sign in.
 
+## Which AI services process your requests?
+
+When you ask PodcastAI to draft titles, descriptions, chapters or key points, PodcastAI sends relevant episode text to OpenAI. An AI model run by OpenAI writes the draft. For social posts, PodcastAI can send clip text to OpenAI and Anthropic, whose models write or review the posts.
+
+When you ask Chloe, PodcastAI’s assistant, to recommend Shorts, PodcastAI sends your request and clip details, including titles and summaries, to Anthropic and OpenAI. An AI model run by Anthropic selects the Shorts and explains each choice. An OpenAI model checks those recommendations.
+
+When PodcastAI transcribes an episode, it sends the audio to Deepgram, whose speech recognition model writes the transcript.
+
 ## Your data
 
 - The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, and runs no code on your computer.
