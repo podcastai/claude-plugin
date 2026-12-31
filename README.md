@@ -58,6 +58,12 @@ Cut parts out by their words, shorten long pauses, lower a hum, even the loudnes
 - Review each episode or post before it goes live. Confirm multi-post schedules in PodcastAI.
 - Revoke access at any time.
 
+## What uses your AI allowance
+
+- **Doesn't use it:** what Claude does itself, such as reading transcripts, choosing moments, writing titles, descriptions and posts, planning your calendar, and everything on the Podcast Desk.
+- **Uses it:** work you ask PodcastAI's own AI to do, such as finding new Shorts, writing chapters, or handing a job to Chloe, PodcastAI's operator. Claude does this only when you ask for it or say yes.
+- Making a Short's video uses your video allowance.
+
 ## Get started
 
 1. Install the PodcastAI plugin.

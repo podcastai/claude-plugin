@@ -10,7 +10,7 @@ PodcastAI's tools call them clips. Say "Shorts" to the user.
 ## 1. See What Is There
 
 - Call `list_clips` for the episode. PodcastAI's best one is number 1.
-- If there are none, offer to find some with `make_clips`. It needs a transcript and uses the workspace's AI allowance, so wait for a yes. It takes a few minutes: check with `list_clips`.
+- If there are none, `make_clips` finds some. It needs a transcript and uses the workspace's AI allowance. If the user asked you to find or make Shorts, that is their yes: call it and tell them. If not, offer it and wait for a yes. It takes a few minutes: check with `list_clips`.
 - `make_clips` never replaces Shorts an episode already has.
 
 ## 2. Help the User Choose
@@ -22,6 +22,8 @@ For each one worth showing, give its number, title, length, and why it works. A 
 - holds one idea, and ends when the idea ends.
 
 Read the words around it with `get_episode_transcript` before you recommend it. Let the user choose.
+
+Choosing among them yourself uses none of the workspace's AI allowance. Chloe, PodcastAI's own operator, can also choose up to three, and that does use it. If the user asks for Chloe, that is their yes: call `hand_to_chloe`, tell them it uses the allowance, and follow it with `get_chloe_job`. Don't hand a job to Chloe otherwise.
 
 ## 3. Trim It
 
