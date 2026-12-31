@@ -75,7 +75,7 @@ Requires a paid PodcastAI subscription. To post to social, connect your accounts
 
 ## Your data
 
-- The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, and runs no code on your computer.
+- The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, installs no programs and runs no commands on your computer. The Podcast Desk runs only as a page inside Claude.
 - The Podcast Desk is a page that opens in Claude. It reads PodcastAI through your own connection, after you allow it. When you press an Ask Claude button, it sends Claude what that question needs, such as a transcript, a script or your download numbers, on your own Claude plan. It sends nothing anywhere else, and a recording you edit never leaves your browser.
 - PodcastAI receives what Claude sends to do your work, such as a new title, a transcript search or the words of a post. Posts you approve go to the social accounts you connected.
 - The rest of the plugin is eight written guides for Claude: Podcast Desk, Edit a Recording, Launch an Episode, Write Episode Details, Pick and Trim Shorts, Post Shorts, Publish an Episode and Review Podcast Performance.
