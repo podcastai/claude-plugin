@@ -492,8 +492,8 @@ function soundWork () {
     const need = Float32Array.from(tops, (t) => Math.min(1, most / (t * gain + 1e-9))), turn = new Float32Array(need.length + 1).fill(1); let g = 1
     for (let i = 0; i < need.length; i++) { let low = 1; for (let j = Math.max(0, i - 1); j < Math.min(need.length, i + 6); j++) low = Math.min(low, need[j]); g = Math.min(low, g + (1 - g) * .012); turn[i] = g }
     turn[need.length] = g
-    const frames = []; let info = null, broke = null
-    const encoder = new AudioEncoder({ output: (chunk, meta) => { if (meta?.decoderConfig?.description) info = new Uint8Array(ArrayBuffer.isView(meta.decoderConfig.description) ? meta.decoderConfig.description.buffer.slice(meta.decoderConfig.description.byteOffset, meta.decoderConfig.description.byteOffset + meta.decoderConfig.description.byteLength) : meta.decoderConfig.description); const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); frames.push(b) }, error: (e) => { broke = e } })
+    const frames = []; let broke = null
+    const encoder = new AudioEncoder({ output: (chunk) => { const b = new Uint8Array(chunk.byteLength); chunk.copyTo(b); frames.push(b) }, error: (e) => { broke = e } })
     encoder.configure(config); const check = meter(count); let at = 0
     for (const { out, done } of flow(m, count)) {
       const n = out[0].length, flat = new Float32Array(n * count)
@@ -503,11 +503,12 @@ function soundWork () {
       if (broke) throw broke
       postMessage({ id: m.id, done: .45 + done * .53 })
     }
-    await encoder.flush(); encoder.close(); if (!info || !frames.length) throw new Error('no-encoder')
-    const file = m4a(frames, info, count); postMessage({ id: m.id, ok: { file, length: at / rate, was, loud: check.value() } }, [file])
+    await encoder.flush(); encoder.close(); if (!frames.length) throw new Error('no-encoder')
+    const file = m4a(frames, count); postMessage({ id: m.id, ok: { file, length: at / rate, was, loud: check.value() } }, [file])
   }
   /** Puts the encoded frames in an M4A file */
-  function m4a (frames, info, count) {
+  function m4a (frames, count) {
+    const info = Uint8Array.of(0x11, 0x80 | count << 3)   // AAC-LC at 48,000 Hz: browsers describe it in different forms, so it is written here
     const u8 = (...v) => Uint8Array.from(v), u16 = (v) => u8(v >> 8 & 255, v & 255), u32 = (v) => u8(v >>> 24, v >>> 16 & 255, v >>> 8 & 255, v & 255), str = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0))
     const join = (list) => { const out = new Uint8Array(list.reduce((s, x) => s + x.length, 0)); let i = 0; for (const x of list) { out.set(x, i); i += x.length } return out }, box = (name, ...inside) => { const body = join(inside); return join([u32(body.length + 8), str(name), body]) }, zero = (k) => new Uint8Array(k)
     const time = frames.length * 1024, matrix = join([u32(65536), zero(12), u32(65536), zero(12), u32(0x40000000)]), tagged = (t, body) => join([u8(t, body.length), body])
