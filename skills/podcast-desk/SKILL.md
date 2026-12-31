@@ -19,6 +19,7 @@ If you can list the user's artifacts, look for one named "Podcast Desk". If they
 2. Let the page read PodcastAI. Give it the current runtime contract version, and declare these capabilities:
    - `mcp`, with one server. Its name is the PodcastAI connection's name exactly as this app shows it, usually `PodcastAI`. Its tools are `list_shows`, `list_episodes`, `get_episode`, `show_episode`, `list_clips`, `get_clip_posts`, `get_clip_plans`, `get_episode_transcript`, `get_show_analytics` and `plan_clip_posts`. Add no others.
    - `downloads`, so a picture or a recording can be saved.
+   - `sample`, so its Ask Claude buttons can answer on the page.
 3. Put none of the user's data in it. The page reads it live, for whoever opens it, from their own connection.
 4. Tell the user in one or two sentences: the page is ready, and Claude will ask once if it may read PodcastAI. Name the tab that answers what they asked.
 
@@ -57,7 +58,8 @@ If this app can't show pages at all, say so in a few words and answer in the cha
 ## 4. What the Page Does
 
 - It changes nothing in PodcastAI. Make the Plan makes a plan of posts, and the user still presses Schedule in PodcastAI.
-- Its Ask Claude and Copy buttons copy a request for the user to paste here. Treat a pasted one like any other request, with the same checks before anything is posted, published or saved.
+- Its Ask Claude buttons answer on the page: what to do next, what to cut, a trailer, quotes, new Shorts, the words of a post, a shorter script. Claude asks the user once if the page may do this. It uses their own Claude plan, not their PodcastAI AI allowance. Where an app can't do it, the same buttons copy the request.
+- Its Copy buttons copy a request for the user to paste here. Treat a pasted one like any other request, with the same checks before anything is posted, published or saved.
 - A cover made on the page is type, color and shapes, not a drawing or a photo. The user saves it, then adds it to the episode in PodcastAI. There is no tool here that adds it for them.
 - "Make a Short of ... from 1:54 to 2:28" comes from the transcript. Use the `pick-and-trim-shorts` skill for it.
 - Edit works on a file the user chooses from their own device. It stays in their browser and PodcastAI isn't changed. For how to help with it, use the `edit-a-recording` skill.

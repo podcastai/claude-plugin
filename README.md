@@ -34,7 +34,7 @@ Explore downloads, top episodes, listening apps and the countries your listeners
 
 ### See your whole show on one page
 
-Open the Podcast Desk, a live page inside Claude. See what each episode needs before release, compare Shorts, plan two weeks of posts on a calendar, chart your downloads, pick a moment for a new Short, make quote cards and episode covers, and time a script.
+Open the Podcast Desk, a live page inside Claude. See what each episode needs before release, compare Shorts, plan two weeks of posts on a calendar, chart your downloads, pick a moment for a new Short, make quote cards and episode covers, and time a script. Its Ask Claude buttons answer right there: what to do next, what to cut, the best quotes and new words for a post.
 
 ### Edit a Recording
 
@@ -76,7 +76,7 @@ Requires a paid PodcastAI subscription. To post to social, connect your accounts
 ## Your data
 
 - The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, and runs no code on your computer.
-- The Podcast Desk is a page that opens in Claude. It reads PodcastAI through your own connection, after you allow it, and sends nothing anywhere else.
+- The Podcast Desk is a page that opens in Claude. It reads PodcastAI through your own connection, after you allow it. When you press an Ask Claude button, it sends Claude what that question needs, such as a transcript, a script or your download numbers, on your own Claude plan. It sends nothing anywhere else, and a recording you edit never leaves your browser.
 - PodcastAI receives what Claude sends to do your work, such as a new title, a transcript search or the words of a post. Posts you approve go to the social accounts you connected.
 - The rest of the plugin is eight written guides for Claude: Podcast Desk, Edit a Recording, Launch an Episode, Write Episode Details, Pick and Trim Shorts, Post Shorts, Publish an Episode and Review Podcast Performance.
 

@@ -30,7 +30,7 @@ Use the `podcast-desk` skill to open or make their page, then tell them:
 
 1. Open Edit, choose this episode, then choose the same recording from their device. Lines and times match only if it is the same recording. The page warns them if the lengths differ.
 2. For a trailer, press Make a Trailer.
-3. Paste the line of times, and press Cut or Keep. They play in that order in a trailer.
+3. Paste the line of times, and press Cut or Keep. They play in that order in a trailer. If they are on the page already, Ask Claude What to Cut finds the parts there, and one press uses them.
 4. Play it, press Make the File, listen, and save it.
 5. Upload the new file in PodcastAI. Its transcript, chapters and Shorts follow the old recording's times, so they need to be made again for the new one.
 
