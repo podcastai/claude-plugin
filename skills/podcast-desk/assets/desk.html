@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Podcast Desk</title>
+<meta name="claude:search" content="A podcast producer's desk. It shows what needs attention, checks an episode before release, compares its Shorts, plans posts on a calendar, charts downloads and searches the transcript. It reads the viewer's own PodcastAI connection.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#111827,#fafafa);--sub:light-dark(#5b6270,#b3b3b8);--line:light-dark(#e4e4ec,#3a3a40);--soft:light-dark(#f5f4fb,#232228);--band:light-dark(#dfdcff,#2a2450);--tint:light-dark(#e0e7ff,#35307a);--on:light-dark(#3730a3,#e0e7ff);--key:light-dark(#5b45d1,#a898ff);--pale:light-dark(#c9c2f7,#4c4483);--old:light-dark(#a3a7b3,#74757f);--warn:light-dark(#a84200,#ffb067);--ok:light-dark(#0b7a4b,#5fd6a0);--bad:light-dark(#c01f3a,#ff8f9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.in{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.08;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+h3{font-size:15px;line-height:1.35;font-weight:600}
+.sub{color:var(--sub);font-size:14px}.num{font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--key)}.btn.main{background:var(--tint);color:var(--on);border-color:transparent}.btn:disabled{opacity:.5;cursor:default}
+select,input[type=text],input[type=search],input[type=time],input[type=date],textarea{min-height:40px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:15px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+label.f,div.f{display:grid;gap:5px;font-size:14px;font-weight:500}
+header{background:var(--band)}
+.top{display:flex;align-items:center;gap:10px;padding-block:14px}
+.top .show{font-weight:600;flex:1}.top .live,.top .icon{flex:none}.top select{width:auto;max-width:100%;background:transparent;border-color:transparent;font-weight:600;padding-inline:0 26px;margin-inline-start:0}
+.long{white-space:pre}.live{display:inline-flex;align-items:center;font-size:13px;font-weight:500}.live i{margin-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--ok)}.live.old i{background:var(--warn)}
+.icon{width:40px;height:40px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center}.icon:hover{background:color-mix(in srgb,var(--key) 14%,transparent)}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav a{flex:none;padding:8px 13px;border-radius:10px;text-decoration:none;color:var(--sub);font-weight:500;font-size:14px;line-height:20px}
+nav a[aria-current]{background:var(--tint);color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:end;padding-block:12px 30px}
+.hero p{margin-top:10px;font-size:16px;max-width:56ch}
+.when{display:flex;gap:10px;justify-content:flex-end}
+.when div{background:color-mix(in srgb,var(--bg) 62%,transparent);border-radius:14px;padding:12px 8px 10px;text-align:center;flex:0 1 92px}
+.when b{display:block;font-size:clamp(28px,4vw,42px);line-height:1;font-weight:700;letter-spacing:-.03em}.when span{font-size:13px}
+main{padding-block:26px 64px}
+main>*+*{margin-top:34px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px;align-items:start}
+.side[data-shorts]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.rows li{border-top:1px solid var(--line)}.rows li:last-child{border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 10px;width:100%;text-align:start;background:none;border:0;text-decoration:none;color:inherit}
+button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background:var(--tint);color:var(--on)}button.row[aria-pressed=true] .sub{color:inherit}
+.row>.x{flex:1}.row .t{font-weight:500;display:block}
+.tag{font-size:13px;font-weight:600;white-space:nowrap}.tag.warn{color:var(--warn)}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.key{color:var(--key)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.kpi div{padding:16px 14px}.kpi div+div{border-inline-start:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(24px,3.6vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex;gap:2px}.bar i{display:block;height:100%;background:var(--key)}.bar i.p{background:var(--pale)}.bar i.o{background:var(--old)}
+.bars li{padding:9px 0}.bars .l{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px}.bars .l b{font-weight:600}
+.key{display:flex;gap:16px;font-size:13px;color:var(--sub);flex-wrap:wrap}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--key);margin-inline-end:6px}.key i.p{background:var(--pale)}.key i.o{background:var(--old)}
+.ring{width:76px;height:76px;flex:none}.ring text{font:700 19px Inter,sans-serif;fill:var(--ink)}
+.track{position:relative;height:54px;border-radius:10px;background:var(--soft);overflow:hidden}
+.track .c{position:absolute;inset-block:0;border-inline-end:2px solid var(--bg);padding:6px 8px;font-size:13px;color:var(--sub);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.track button{position:absolute;bottom:0;height:24px;border:0;border-radius:6px;background:var(--pale);color:var(--ink);font-size:13px;font-weight:700;padding:0;min-width:18px}
+.track button[aria-pressed=true]{background:var(--key);color:var(--bg)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:5px}
+.shorts{display:grid;gap:0}.short{display:grid;grid-template-columns:24px 34px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:4px 10px}.short:last-child{border-bottom:1px solid var(--line)}
+.short.on{background:var(--tint);color:var(--on)}.short.on .sub{color:inherit}
+.short input{width:20px;height:20px;accent-color:var(--key);margin:0}.short>b{font-size:20px;text-align:center}
+.short button{background:none;border:0;text-align:start;padding:8px 0;font-weight:500}
+.phone{aspect-ratio:9/16;width:min(100%,250px);margin-inline:auto;border-radius:26px;background:linear-gradient(170deg,#4a38b8,#221a5c 72%);color:#fff;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;position:relative;overflow:hidden}
+.phone .cap{font-weight:700;font-size:20px;line-height:1.2;text-align:center;margin:auto 0;text-wrap:balance}
+.phone .cap mark{background:#ffd84a;color:#171233;padding:0 .18em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.phone .who{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}.phone p{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.phone .len{position:absolute;top:16px;inset-inline-end:16px;font-size:13px;font-weight:600}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-line;font-size:15px}.card .who{display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:10px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick button{display:inline-flex;gap:7px;align-items:center;min-height:38px;border-radius:10px;border:1px solid var(--line);background:none;padding:0 11px;font-size:14px;font-weight:500}.pick button[aria-pressed=true]{background:var(--tint);color:var(--on);border-color:transparent}
+.logo{width:18px;height:18px;flex:none;display:block}
+.plan{background:var(--soft);border-radius:16px;padding:20px;margin-top:22px;display:grid;gap:16px}.plan .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-inline-start:1px solid var(--line);border-top:1px solid var(--line)}
+.cal>*{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .d{padding:7px 8px;font-size:13px;color:var(--sub)}
+.day{position:relative;min-height:92px;padding:6px;font-size:13px;background:none;border-width:0 1px 1px 0;border-style:solid;text-align:start;display:flex;flex-direction:column;gap:4px;align-items:stretch;justify-content:flex-start}
+.day.out{background:var(--soft);color:var(--sub)}.day>b{font-weight:500;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}.day.now>b{background:var(--key);color:var(--bg);font-weight:700}.day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--key)}
+.mon{position:absolute;inset-inline-end:8px;top:10px;font-weight:600}
+.ev{display:flex;gap:5px;align-items:center;overflow:hidden;white-space:nowrap;border-radius:5px;padding:2px 5px;background:var(--soft);line-height:18px}.ev.rel{background:var(--tint);color:var(--on);font-weight:600}.ev.draft{outline:1.5px dashed var(--key);outline-offset:-1.5px;background:none}.ev span{overflow:hidden;text-overflow:ellipsis}.ev .logo{width:14px;height:14px}
+.said li{display:grid;grid-template-columns:56px 116px minmax(0,1fr) auto;gap:12px;padding:9px 10px;border-top:1px solid var(--line);align-items:start}.said li.hit{background:var(--soft)}.said li.mine{background:var(--tint);color:var(--on)}.said li.mine button{color:inherit;opacity:1}.said .at{color:var(--key);font-weight:600}.said b{font-weight:600;overflow-wrap:anywhere}.said mark{background:#ffd84a;color:#171233;border-radius:3px}
+.said .do{display:flex;gap:16px}.said button{white-space:nowrap;border:0;background:none;color:var(--key);font-weight:600;font-size:13px;padding:2px 0}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}.strip a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 10px;border-radius:12px;background:var(--soft);text-decoration:none;color:var(--ink);min-height:104px;font-size:13px}.strip a.now{background:var(--tint);color:var(--on)}.strip b{font-size:18px;line-height:1.1}.strip a.we{background:none;box-shadow:inset 0 0 0 1px var(--line)}.strip .dot{width:18px;height:18px;border-radius:50%;background:var(--key);display:grid;place-items:center}
+.make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:start}.make .g{display:grid;gap:16px}.make canvas{display:block;max-width:100%;max-height:70vh;margin-inline:auto;border-radius:16px}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:0}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--key)}
+.read{height:min(56vh,480px);overflow:auto;border-radius:16px;background:#17132e;color:#8f8ab5;padding:26px 28px 45%;font-size:clamp(22px,3vw,32px);line-height:1.35;font-weight:600;scrollbar-width:none}.read p{margin-bottom:.55em}.read p.done{color:#5d5884}.read p.on{color:#fff}.big{font-size:clamp(34px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1}input[type=range]{width:100%;accent-color:var(--key);height:28px}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px}.note.warn{color:var(--warn)}
+.wait{height:14px;border-radius:7px;background:var(--soft);margin:12px 0}.wait:nth-child(2){width:72%}.wait:nth-child(3){width:48%}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-weight:500;font-size:14px;z-index:9}
+@media(max-width:820px){.mon{position:static;text-align:center}.said .do{grid-column:1/-1}.strip{grid-template-columns:repeat(7,minmax(0,1fr))}.hero,.two,.side,.side[data-shorts],.make{grid-template-columns:minmax(0,1fr);gap:22px}.when{justify-content:flex-start}.day{min-height:62px;padding:4px}.day .ev span{display:none}.ev{padding:2px 4px;justify-content:center}.ev.rel::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.said li{grid-template-columns:48px minmax(0,1fr);gap:4px 10px}.said li p{grid-column:1/-1}.plan .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.long{display:none}.kpi div{padding:12px 8px}.plan .g{grid-template-columns:minmax(0,1fr)}.plan{padding:16px;margin-inline:-4px}select,input,textarea{font-size:16px!important}.btn{min-height:44px}.cal .d{padding:6px 2px;text-align:center}}
+@media(hover:hover) and (min-width:821px){.said button{opacity:0}.said li:hover button,.said li:focus-within button{opacity:1}}
+@media(pointer:coarse){.said button,.day,nav a,.pick button,.btn,.icon{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<nav aria-label="Podcast Desk"><div class="in" id="tabs"></div></nav>
+<main class="in" id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- Saved answers, for a chat where the page can't read PodcastAI itself. SKILL.md says how to fill them in. -->
+<script id="saved" type="application/json">{"lang":"","view":"","show":"","episode":"","saved_at":"","answers":[]}</script>
+<script>
+{
+const $ = (id) => document.getElementById(id)
+const saved = (() => { try { return JSON.parse($('saved').textContent) } catch { return {} } })()
+const lang = saved.lang || navigator.language || 'en'
+document.documentElement.lang = lang
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const safe = (url) => (/^https:\/\//.test(url || '') ? esc(url) : '')
+const n = (v) => new Intl.NumberFormat(lang).format(Number(v) || 0)
+const few = (count, one, many) => `${n(count)} ${count === 1 ? one : many}`
+const secs = (at) => String(at || '0').split(':').reduce((sum, part) => sum * 60 + Number(part), 0)
+const clock = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}` }
+const DAY = 864e5
+
+/* ---- what the page knows ---- */
+const S = { tab: 'today', show: saved.show || '', ep: saved.episode || '', mine: Boolean(saved.episode), zone: '', filter: 'all', clip: 0, chosen: {}, net: 'youtube', nets: ['youtube', 'instagram'], days: 14, time: '09:00', words: {}, plan: null, planning: false, month: 0, day: '', find: '', who: '', from: -1, to: -1, all: false, kind: 'quote', title: null, quote: '', by: '', shape: 'square', look: 0, script: '', pace: 150, fit: 60 }
+const answers = new Map(), keyOf = (tool, args) => tool + JSON.stringify(Object.entries(args || {}).sort())
+for (const one of saved.answers || []) answers.set(keyOf(one.tool, one.args), { data: one.answer, at: Date.parse(saved.saved_at) || 0, saved: true })
+let mcp = null, server = 'PodcastAI', ready = false, readAt = 0, page = null
+const TOOLS = ['list_shows', 'list_episodes', 'get_episode', 'show_episode', 'list_clips', 'get_clip_posts', 'get_clip_plans', 'get_episode_transcript', 'get_show_analytics', 'plan_clip_posts']
+
+/* ---- asking PodcastAI: a few at a time, each question once ---- */
+const queue = []; let busy = 0, met = false, since = 0   // one at a time until the first answer, so the viewer is asked to allow it once
+const next = () => { while (busy < (met ? 4 : 1) && queue.length) { busy++; queue.shift()().finally(() => { busy--; next() }) } }
+const later = (job) => new Promise((yes, no) => { queue.push(() => job().then(yes, no)); next() })
+const payloadOf = (result) => { let p = result?.payload ?? result?.structuredContent; if (typeof p === 'string') { try { p = JSON.parse(p) } catch {} } return p }
+const why = (error) => ({
+  needs_reauth: 'PodcastAI needs you to sign in again. Open Settings, then Connectors, and reconnect it.',
+  server_not_connected: 'PodcastAI isn\'t connected here. Open Settings, then Connectors, and connect it.',
+  selection_required: 'You have more than one PodcastAI connection. Choose one, then refresh.',
+  not_in_manifest: 'This page isn\'t allowed to read this. Refresh and allow PodcastAI to show it.',
+  consent_required: 'This page isn\'t allowed to read PodcastAI yet. Refresh and allow it.',
+  approval_required: 'This needs your OK. Refresh and allow it.',
+  blocked_by_policy: 'This isn\'t available on your connection.',
+  rate_limited: 'Too many questions at once. Wait a minute, then refresh.',
+  server_unavailable: 'PodcastAI didn\'t answer. Refresh in a minute.',
+}[error?.code] || (['tool_error', 'held_export'].includes(error?.code) && error.message ? error.message : 'This didn\'t load. Refresh to try again.'))
+/** What is known now: { data }, { error } or { wait }. Asks the first time, and draws again when the answer comes. */
+function ask (tool, args = {}) {
+  const key = keyOf(tool, args), had = answers.get(key)
+  if (had && !(mcp && (had.saved || (had.data && had.at < since)))) return had
+  if (!mcp) return ready ? { missing: true } : { wait: true }
+  const entry = { wait: true, ...(had ? { data: had.data, wait: false } : {}) }
+  answers.set(key, entry)
+  const read = () => mcp.callTool(server, tool, args, { cache: { staleTime: 60e3, gcTime: 600e3 } })
+  later(() => read().catch((error) => { if (!error?.retryable) throw error; return new Promise((go) => setTimeout(go, Math.max(error.retryAfterMs || 0, 1200) + Math.random() * 800)).then(read) })).then((result) => {
+    met = true; answers.set(key, { data: payloadOf(result), at: Date.now() }); readAt = Math.max(readAt, result?.cache?.storedAt || Date.now())
+  }, (error) => { answers.set(key, had?.data && (error?.retryable || had.saved) ? { data: had.data, at: Date.now() } : { error }) }).then(draw)
+  return entry
+}
+
+/* ---- dates: in the show's time zone when PodcastAI gives it, else the viewer's ---- */
+const zone = () => { const z = S.zone || now().show?.time_zone || ask('list_episodes', { show: S.show, per_page: 50 }).data?.time_zone; try { if (z) { new Intl.DateTimeFormat('en', { timeZone: z }); return z } } catch {} return undefined }
+const fmt = (at, options) => { const d = new Date(at); return Number.isNaN(+d) ? '' : new Intl.DateTimeFormat(lang, { timeZone: zone(), ...options }).format(d) }
+/** The time zone's everyday name, such as Eastern Time */
+const zoneName = (z) => { try { return new Intl.DateTimeFormat(lang, { timeZone: z, timeZoneName: 'longGeneric' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName').value } catch { return String(z || '').replace(/_/g, ' ') } }
+const day = (at) => fmt(at, { weekday: 'short', month: 'short', day: 'numeric' })
+const time = (at) => fmt(at, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
+const dayKey = (at) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone(), year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(at)).map((x) => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}` }
+
+/* ---- the pieces ---- */
+const NETS = {
+  youtube: ['YouTube', 100, '<rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/>'],
+  instagram: ['Instagram', 2200, '<rect x="2" y="2" width="20" height="20" rx="6" fill="#d62976"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/>'],
+  x: ['X', 280, '<rect x="1" y="1" width="22" height="22" rx="5" fill="#000"/><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#fff" stroke-width="2.2"/>'],
+  linkedin: ['LinkedIn', 3000, '<rect x="1" y="1" width="22" height="22" rx="4" fill="#0a66c2"/><path d="M6 10h2.6v8H6zM7.3 5.7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.7 10h2.5v1.2c.5-.9 1.5-1.4 2.6-1.4 2.4 0 3 1.5 3 3.7V18h-2.6v-4c0-1.1-.2-2-1.4-2s-1.5.9-1.5 2v4h-2.6z" fill="#fff"/>'],
+  tiktok: ['TikTok', 2200, '<rect x="1" y="1" width="22" height="22" rx="5" fill="#000"/><path d="M13 5v9.5a2.7 2.7 0 1 1-2.7-2.7M13 5c.3 2.4 2 4 4.3 4.2" stroke="#fff" stroke-width="2.2" fill="none"/>'],
+}
+const logo = (net) => `<svg class="logo" viewBox="0 0 24 24" role="img" aria-label="${esc(NETS[net]?.[0] || net)}">${NETS[net]?.[2] || ''}</svg>`
+const wait = '<div aria-label="Loading"><div class="wait"></div><div class="wait"></div><div class="wait"></div></div>'
+const absent = (r, what) => (r.error ? `<p class="note warn">${esc(why(r.error))}</p>` : r.missing ? `<p class="note">${esc(what)} isn't in this copy of the page. Ask Claude to add it.</p>` : wait)
+const copyBtn = (label, words, main = false) => `<button class="btn${main ? ' main' : ''}" data-copy="${esc(words)}">${esc(label)}</button>`
+const link = (url, label, main = false) => (safe(url) ? `<a class="btn${main ? ' main' : ''}" href="${safe(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : '')
+const head = (title, right = '') => `<div class="head"><h2>${esc(title)}</h2>${right}</div>`
+const pickEpisode = (list) => { const titles = list.map((e) => e.title), one = (e) => `<option value="${esc(e.handle)}"${e.handle === S.ep ? ' selected' : ''}>${esc([e.number, e.title, titles.indexOf(e.title) !== titles.lastIndexOf(e.title) ? `(${e.duration || 'no audio'}, ${titles.slice(0, list.indexOf(e) + 1).filter((t) => t === e.title).length} of ${titles.filter((t) => t === e.title).length})` : ''].filter(Boolean).join(' '))}</option>`; return `<label class="f" style="max-width:520px">Episode<select id="ep" data-set="ep">${[['scheduled', 'Scheduled'], ['published', 'Published'], ['draft', 'Drafts']].map(([k, l]) => { const some = list.filter((e) => e.status === k); return some.length ? `<optgroup label="${l}">${some.map(one).join('')}</optgroup>` : '' }).join('')}</select></label>` }
+const STATUS = { published: ['Published', 'ok'], scheduled: ['Scheduled', 'key'], draft: ['Draft', 'warn'] }
+const tag = (status) => `<span class="tag ${STATUS[status]?.[1] || ''}">${esc(STATUS[status]?.[0] || status)}</span>`
+const now = () => { const shows = ask('list_shows').data?.shows || []; return { shows, show: shows.find((s) => s.handle === S.show || s.title === S.show) || shows[0] } }
+/** The show's episodes, newest first: 50 a read, 250 at most */
+function episodes () {
+  const first = ask('list_episodes', { show: S.show, per_page: 50 }); if (!first.data || !(first.data.pages > 1)) return first
+  const list = [...first.data.episodes]; let more = false
+  for (let page = 2; page <= Math.min(first.data.pages, 5); page++) { const part = ask('list_episodes', { show: S.show, per_page: 50, page }); more ||= Boolean(part.wait); list.push(...(part.data?.episodes || [])) }
+  return { ...first, more, data: { ...first.data, episodes: [...new Map(list.map((e) => [e.handle, e])).values()] } }
+}
+/** What is not out yet: scheduled first, soonest at the top, then drafts */
+const coming = (list) => [...list.filter((e) => e.status === 'scheduled').sort((a, b) => Date.parse(a.publish_date) - Date.parse(b.publish_date)), ...list.filter((e) => e.status === 'draft')]
+/** What an episode still needs, from the two reads that know */
+function checks (handle) {
+  const e = ask('get_episode', { show: S.show, episode: handle }), c = ask('show_episode', { show: S.show, episode: handle })
+  if (!e.data) return { state: e }
+  const d = e.data, making = c.data?.still_processing || []
+  const row = (name, good, value, fix) => ({ name, good, value, fix, making: making.includes(name.toLowerCase()) })
+  const title = String(d.title || ''), rough = /^(recording|untitled|new episode|draft|audio|episode)\b[\s\d._-]*$/i.test(title) || /\b(final|v\d)\b.*\b(final|v\d)\b/i.test(title)
+  const list = [
+    row('Audio', d.has_audio, d.has_audio ? d.duration || 'Added' : 'Missing', ''),
+    row('Title', title && !rough, rough ? 'Looks unfinished' : 'Written', 'Suggest three titles for'),
+    row('Description', Boolean(d.description), d.description ? 'Written' : 'Missing', 'Write a description for'),
+    row('Chapters', d.chapters?.length > 0, d.chapters?.length ? few(d.chapters.length, 'chapter', 'chapters') : 'Missing', 'Write chapters for'),
+    row('Transcript', d.has_transcript, d.has_transcript ? 'Ready' : 'Missing', ''),
+    row('Copyright', !d.on_copyright_hold, d.on_copyright_hold ? 'On hold' : 'No hold', ''),
+  ]
+  return { d, list, done: list.filter((x) => x.good).length }
+}
+const ring = (done, of) => { const c = 2 * Math.PI * 32; return `<svg class="ring" viewBox="0 0 76 76" role="img" aria-label="${done} of ${of} ready"><circle cx="38" cy="38" r="32" fill="none" stroke="var(--pale)" stroke-width="8"/><circle cx="38" cy="38" r="32" fill="none" stroke="var(--key)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c * done / of} ${c}" transform="rotate(-90 38 38)"/><text x="38" y="45" text-anchor="middle">${done}/${of}</text></svg>` }
+
+/** The posts waiting or gone out for the newest episodes: from the batches, and from each Short's own schedule */
+function posts () {
+  const some = (episodes().data?.episodes || []).filter((e) => e.has_audio), kind = (k, many) => some.filter((e) => e.status === k).slice(0, many), list = [...kind('published', 5), ...kind('scheduled', 2), ...kind('draft', 2)], found = new Map(); let loading = Boolean(episodes().more), read = 0
+  if (loading) return { list: [], loading, read }
+  const add = (ep, clip, net, at, state, url) => { if (at) found.set([ep.handle, clip.id, net, dayKey(at)].join(), { ep, clip, net, at, state, url }) }
+  for (const ep of list) {
+    const plans = ask('get_clip_plans', { show: S.show, episode: ep.handle }), clips = ask('list_clips', { show: S.show, episode: ep.handle })
+    loading ||= Boolean(plans.wait || clips.wait); if (clips.data) read++
+    for (const plan of plans.data?.plans || []) for (const p of plan.posts || []) if (!['canceled', 'moved'].includes(p.state)) add(ep, p.clip, p.network, p.at, p.state, p.link)
+    for (const clip of (clips.data?.clips || []).filter((c) => Object.values(c.videos || {}).includes('ready')).slice(0, 5)) {
+      const one = ask('get_clip_posts', { show: S.show, episode: ep.handle, clip: clip.id }); loading ||= Boolean(one.wait)
+      for (const p of one.data?.posts || []) if (p.scheduled_for) add(ep, clip, p.platform, p.scheduled_for, 'waiting')
+    }
+  }
+  return { list: [...found.values()].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)), loading, read }
+}
+/** The transcript as lines: { at, who, text } */
+function lines (handle) {
+  const first = ask('get_episode_transcript', { show: S.show, episode: handle }); if (!first.data) return { state: first, list: [] }
+  let text = first.data.text || '', loading = false
+  for (let part = 2; part <= Math.min(first.data.parts || 1, 12); part++) { const more = ask('get_episode_transcript', { show: S.show, episode: handle, part }); loading ||= Boolean(more.wait); text += '\n' + (more.data?.text || '') }
+  const list = []
+  for (const line of text.split('\n')) { const m = /^\[(\d+(?::\d\d){1,2})\]\s*(?:([^:]{1,60}):\s)?(.*)$/.exec(line.trim()); if (m) list.push({ at: secs(m[1]), who: m[2] || '', text: m[3] }); else if (line.trim() && list.length) list.at(-1).text += ' ' + line.trim() }
+  list.forEach((l, i) => { l.end = list[i + 1]?.at ?? l.at + 8 })
+  return { list, loading }
+}
+
+/* ---- the views ---- */
+const VIEWS = {
+  today: ['Today', () => {
+    const eps = episodes(); if (!eps.data) return absent(eps, 'The episode list')
+    const all = coming(eps.data.episodes), open = all.slice(0, 5), need = []
+    for (const e of open) { const c = checks(e.handle); if (!c.list) { need.push({ e, wait: true }); continue } const gaps = c.list.filter((x) => !x.good); need.push({ e, gaps, done: c.done, of: c.list.length }) }
+    const p = posts(), soon = p.list.filter((x) => Date.parse(x.at) > Date.now() && x.state !== 'posted').slice(0, 5), a = ask('get_show_analytics', { show: S.show })
+    return `<section>${head('The Next Two Weeks')}${strip(eps.data.episodes, p.list)}</section><div class="two"><section>${head('Before Release')}<ul class="rows">${need.map(({ e, gaps, done, of, wait: w }) => `<li><button class="row" data-go="episodes" data-ep="${esc(e.handle)}">${w ? '' : ring(done, of).replace('class="ring"', 'class="ring" style="width:48px;height:48px"')}<span class="x"><span class="t">${esc(e.title)}</span><span class="sub">${w ? 'Checking' : gaps.length ? 'Needs: ' + esc(gaps.map((g) => g.name.toLowerCase()).join(', ')) : 'Nothing missing'}</span></span>${tag(e.status)}</button></li>`).join('') || '<li class="row">No drafts, and nothing scheduled.</li>'}</ul>${all.length > open.length ? `<div class="acts"><a class="btn" href="#episodes">See All ${n(all.length)}</a></div>` : ''}</section>
+    <section>${head('Next Posts')}${soon.length ? `<ul class="rows">${soon.map((x) => `<li class="row">${logo(x.net)}<span class="x"><span class="t">${esc(x.clip.title || 'Short ' + x.clip.number)}</span><span class="sub">${esc(day(x.at))}, ${esc(time(x.at))}</span></span></li>`).join('')}</ul>` : p.loading ? wait : `<p class="note">No Shorts are waiting to go out. Pick some in Shorts and plan two weeks at once.</p>`}<div class="acts"><a class="btn main" href="#shorts">Plan Shorts</a><a class="btn" href="#calendar">Open Calendar</a></div></section></div>
+    <section>${head('Downloads', '<a class="btn" href="#numbers">See Numbers</a>')}${a.data ? kpis(a.data) : absent(a, 'The numbers')}</section>`
+  }],
+  episodes: ['Episodes', () => {
+    const eps = episodes(); if (!eps.data) return absent(eps, 'The episode list')
+    const all = eps.data.episodes, list = all.filter((e) => S.filter === 'all' || e.status === S.filter), shown = S.all ? list : list.slice(0, 9)
+    const c = checks(S.ep), d = c.d
+    const filters = `<div class="pick">${[['all', 'All'], ['draft', 'Drafts'], ['scheduled', 'Scheduled'], ['published', 'Published']].map(([k, l]) => `<button data-set="filter" data-val="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join('')}</div>`
+    const bad = c.list?.filter((x) => !x.good) || []
+    return `<div class="side"><section>${filters}<ul class="rows" style="margin-top:12px">${shown.map((e) => `<li><button class="row" data-set="ep" data-val="${esc(e.handle)}" aria-pressed="${e.handle === S.ep}"><span class="x"><span class="t">${esc(e.title)}</span><span class="sub">${esc([e.number, e.publish_date ? day(e.publish_date) : '', e.duration].filter(Boolean).join(' · '))}</span></span>${e.handle === S.ep ? '' : tag(e.status)}</button></li>`).join('') || '<li class="row">None here.</li>'}</ul>${list.length > shown.length ? `<div class="acts"><button class="btn" data-set="all" data-val="1">Show All ${n(list.length)}</button></div>` : ''}${eps.data.total > all.length ? `<p class="sub" style="margin-top:10px">The newest ${n(all.length)} of ${n(eps.data.total)}. Ask Claude for an older one.</p>` : ''}</section>
+    <section>${!d ? absent(c.state, 'This episode') : `<div style="display:flex;gap:18px;align-items:center">${ring(c.done, c.list.length)}<div><h2>${esc(d.title)}</h2><p class="sub">${esc(d.status === 'published' ? 'Published ' + day(d.publish_date) : d.status === 'scheduled' ? `Goes out ${day(d.publish_date)}, ${time(d.publish_date)}` : 'Draft, not in the feed')}</p></div></div>
+      <ul class="rows" style="margin-top:18px">${c.list.map((x) => `<li class="row"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="${x.good ? 'var(--ok)' : 'var(--warn)'}" stroke-width="1.8"/><path d="${x.good ? 'M6.5 11.3l3 3 6-6.3' : 'M11 6v6M11 15v.5'}" fill="none" stroke="${x.good ? 'var(--ok)' : 'var(--warn)'}" stroke-width="2" stroke-linecap="round"/></svg><span class="x t">${x.name}</span><span class="tag ${x.good ? '' : 'warn'}">${esc(x.making ? 'Being made' : x.value)}</span>${!x.good && x.fix ? copyBtn('Ask Claude', `${x.fix} "${d.title}". Show me before you save.`) : ''}</li>`).join('')}</ul>
+      ${d.chapters?.length ? `<h3 style="margin:22px 0 8px">Chapters</h3>${track(d, [])}` : ''}
+      ${d.description ? `<h3 style="margin:22px 0 6px">Description</h3><p style="white-space:pre-line;max-width:68ch">${esc(String(d.description).replace(/<[^>]+>/g, ' ').slice(0, 900))}</p>` : ''}
+      <div class="acts">${link(d.app_url, 'Open in PodcastAI', true)}${d.has_transcript ? '<a class="btn" href="#transcript">Read Transcript</a>' : ''}${bad.length > 1 ? copyBtn('Ask Claude to Fill the Gaps', `Get "${d.title}" ready to release. It needs: ${bad.map((b) => b.name.toLowerCase()).join(', ')}. Show me before you save anything.`) : ''}</div>
+      <div id="cover" data-keep="${esc(S.ep)}" title="Episode card" style="margin-top:22px"></div>`}</section></div>`
+  }],
+  shorts: ['Shorts', () => {
+    const eps = episodes(); if (!eps.data) return absent(eps, 'The episode list')
+    const list = eps.data.episodes.filter((e) => e.has_audio), c = ask('list_clips', { show: S.show, episode: S.ep }), ep = list.find((e) => e.handle === S.ep)
+    const top = pickEpisode(list)
+    if (!c.data) return top + `<section>${absent(c, 'This episode\'s Shorts')}</section>`
+    const clips = c.data.clips || []
+    if (!clips.length) return top + `<section><p class="note">This episode has no Shorts yet.</p><div class="acts">${copyBtn('Ask Claude to Find Shorts', `Find the best Shorts in "${ep?.title}".`, true)}</div></section>`
+    const clip = clips.find((x) => x.number === S.clip) || clips[0], total = Math.max(secs(ep?.duration), ...clips.map((x) => secs(x.end)))
+    const chosen = S.chosen[S.ep] ||= clips.filter((x) => Object.values(x.videos || {}).includes('ready')).map((x) => x.id)
+    const state = (x) => { const v = Object.values(x.videos || {}); return v.includes('ready') ? [Object.entries(x.videos).some(([k, y]) => k !== 'audiogram' && y === 'ready') ? 'Video ready' : 'Audiogram ready', 'ok'] : v.includes('working') ? ['Being made', 'key'] : ['Needs a video', 'warn'] }
+    const said = lines(S.ep).list.filter((l) => l.end > secs(clip.start) && l.at < secs(clip.end)), p = ask('get_clip_posts', { show: S.show, episode: S.ep, clip: clip.id }), post = p.data?.posts?.find((x) => x.platform === S.net), id = clip.id + S.net
+    const words = S.words[id] ?? post?.text ?? '', limit = NETS[S.net][1], long = S.net === 'x' ? Math.max(...words.split(/\n\s*\n/).map((w) => w.length)) : S.net === 'youtube' ? 0 : words.length
+    const hook = (said[0]?.text || clip.title || '').split(/(?<=[.?!])\s/)[0].split(' ').slice(0, 13), mid = Math.floor(hook.length / 2)
+    const DO = { not_posted: 'Not posted', scheduled: 'Scheduled', posting: 'Going out', posted: 'Posted', failed: 'Failed', needs_the_user: 'Needs you' }
+    return `${top}<section>${track({ chapters: ask('get_episode', { show: S.show, episode: S.ep }).data?.chapters, duration: clock(total) }, clips, clip)}</section>
+    <div class="side" data-shorts="1"><section>${head(few(clips.length, 'Short', 'Shorts') + ', Best First')}<ul class="shorts">${clips.map((x) => { const [w, k] = state(x); return `<li class="short${x === clip ? ' on' : ''}"><input type="checkbox" id="pick-${x.number}" data-pick="${esc(x.id)}" aria-label="Choose Short ${x.number}"${chosen.includes(x.id) ? ' checked' : ''}><b class="num">${x.number}</b><button data-clip="${x.number}">${esc(x.title || 'Short ' + x.number)}<span class="sub num" style="display:block;font-weight:400">${esc(x.start)} to ${esc(x.end)} · ${esc(x.length || clock(secs(x.end) - secs(x.start)))}</span></button><span class="tag ${k}">${w}</span></li>` }).join('')}</ul>
+      ${planner(clips, chosen, ep)}</section>
+      <section><div class="phone"><span class="len num">${esc(clip.length || '')}</span><p class="cap" style="display:block">${esc(hook.slice(0, mid).join(' '))} <mark>${esc(hook.slice(mid).join(' '))}</mark></p><span class="who">${logo(S.net)}${esc(post?.account || now().show?.title || '')}</span><p>${esc(words || 'No words yet')}</p></div><p class="sub" style="text-align:center;margin-top:8px">A sketch of the opening line, not the video</p>
+      <div class="pick" style="margin-top:18px" role="group" aria-label="Platform">${Object.keys(NETS).map((k) => { const s = p.data?.posts?.find((x) => x.platform === k); return `<button data-set="net" data-val="${k}" aria-pressed="${S.net === k}" title="${esc(s ? DO[s.status] : '')}">${logo(k)}${s && s.status !== 'not_posted' ? esc(DO[s.status]) : S.net === k ? NETS[k][0] : ''}</button>` }).join('')}</div>
+      ${!p.data ? `<div style="margin-top:12px">${absent(p, 'The words')}</div>` : `<p class="sub" style="margin:12px 0 8px">${esc(!post ? '' : post.status === 'scheduled' ? `Goes out ${day(post.scheduled_for)}, ${time(post.scheduled_for)}` : post.problem || (post.connected === false ? `${NETS[S.net][0]} isn't connected` : DO[post.status]))}</p>
+      <label class="f">Words<textarea id="words-${esc(id)}" data-words="${esc(id)}">${esc(words)}</textarea></label><p class="sub num" id="count" style="margin-top:6px;${long > limit ? 'color:var(--bad)' : ''}">${S.net === 'youtube' ? esc(post?.title ? 'Title: ' + post.title : '') : `${n(long)} of ${n(limit)} characters${S.net === 'x' ? ' in the longest post' : ''}`}</p>
+      <div class="acts">${S.net === 'tiktok' ? link(p.data.distribution_url, 'Open in PodcastAI') : `<button class="btn main" id="ask-post" data-post="1">Copy Post Request</button>`}${post?.connected === false ? link(p.data.distribution_url, `Connect ${NETS[S.net][0]}`) : ''}</div>`}
+      <h3 style="margin:24px 0 6px">What Is Said</h3>${said.length ? said.slice(0, 8).map((l) => `<p style="margin-bottom:8px"><b>${esc(l.who)}</b> ${esc(l.text)}</p>`).join('') : lines(S.ep).state?.wait ? wait : '<p class="sub">No transcript for this part.</p>'}
+      <div class="acts">${copyBtn('Ask Claude to Tighten It', `Tighten Short ${clip.number} of "${ep?.title}" so it starts on the strongest line and ends on a full sentence. Show me the new start and end first.`)}</div></section></div>`
+  }],
+  calendar: ['Calendar', () => {
+    const eps = episodes(); if (!eps.data) return absent(eps, 'The episode list')
+    const p = posts(), by = {}, put = (k, v) => (by[k] ||= []).push(v)
+    for (const e of eps.data.episodes) if (e.publish_date) put(dayKey(e.publish_date), { rel: 1, title: e.title, at: e.publish_date, ep: e, state: e.status })
+    for (const x of p.list) put(dayKey(x.at), { net: x.net, title: x.clip.title || 'Short ' + x.clip.number, at: x.at, state: x.state, url: x.url })
+    for (const x of S.plan?.posts || []) if (x.at) put(dayKey(x.at), { net: x.network, title: x.clip.title || 'Short ' + x.clip.number, at: x.at, draft: 1, state: 'planned' })
+    const today = dayKey(Date.now()), begin = firstDay(), weeks = 5, end = begin + 34 * DAY
+    const utc = (ms, o) => new Intl.DateTimeFormat(lang, { timeZone: 'UTC', ...o }).format(ms), cells = Array.from({ length: weeks * 7 }, (_, i) => begin + i * DAY), sel = S.day || today, onDay = (by[sel] || []).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+    return `${S.plan ? planned() : ''}<section>${`<div class="head"><h2>${esc(utc(begin, { month: 'long', day: 'numeric' }))} to ${esc(utc(end, { month: 'long', day: 'numeric', year: 'numeric' }))}</h2><div class="acts" style="margin:0"><button class="btn" data-month="-1" aria-label="Five weeks earlier">Earlier</button><button class="btn" data-month="0">Today</button><button class="btn" data-month="1" aria-label="Five weeks later">Later</button></div></div>`}
+    <div class="cal">${cells.slice(0, 7).map((c) => `<div class="d">${esc(utc(c, { weekday: 'short' }))}</div>`).join('')}${cells.map((c) => { const k = new Date(c).toISOString().slice(0, 10), list = by[k] || []; return `<button class="day${k < today ? ' out' : ''}${k === today ? ' now' : ''}" data-set="day" data-val="${k}" aria-pressed="${k === S.day}" aria-label="${esc(utc(c, { day: 'numeric', month: 'long' }))}, ${few(list.length, 'item', 'items')}"><b>${new Date(c).getUTCDate()}</b>${new Date(c).getUTCDate() === 1 || c === begin ? `<span class="mon">${esc(utc(c, { month: 'short' }))}</span>` : ''}${list.slice(0, 3).map((e) => `<span class="ev${e.rel ? ' rel' : ''}${e.draft ? ' draft' : ''}">${e.net ? logo(e.net) : ''}<span>${esc(e.title)}</span></span>`).join('')}${list.length > 3 ? `<span class="sub">+${list.length - 3}</span>` : ''}</button>` }).join('')}</div>
+    <div class="key" style="margin-top:12px"><span><i></i>Episode release</span><span>Logos are Shorts</span>${S.plan ? '<span>Dashed is planned, not scheduled</span>' : ''}<span>${esc(zone() ? 'Times are in ' + zoneName(zone()) : 'Times are in your own time zone')}</span></div></section>
+    <section>${head(utc(Date.parse(sel + 'T00:00:00Z'), { weekday: 'long', month: 'long', day: 'numeric' }))}${onDay.length ? `<ul class="rows">${onDay.map((e) => `<li class="row">${e.net ? logo(e.net) : ''}<span class="x"><span class="t">${esc(e.title)}</span><span class="sub">${esc(time(e.at))}${e.net ? ', ' + esc(NETS[e.net]?.[0] || e.net) : ''}</span></span><span class="tag ${e.state === 'failed' ? 'bad' : e.draft ? 'warn' : ''}">${esc({ waiting: 'Scheduled', posted: 'Posted', failed: 'Failed', sending: 'Going out', planned: 'Not scheduled yet', published: 'Published', scheduled: 'Scheduled' }[e.state] || '')}</span>${e.url && safe(e.url) ? link(e.url, 'See Post') : ''}</li>`).join('')}</ul>` : '<p class="sub">Nothing on this day.</p>'}
+    <p class="sub" style="margin-top:14px">${p.loading ? 'Still reading the schedules.' : `Posts are from ${few(p.read, 'episode', 'episodes')}: the newest published ones, then scheduled ones and drafts. It shows every plan made for them, and the first five Shorts of each that are ready.`}</p></section>`
+  }],
+  numbers: ['Numbers', () => {
+    const r = ask('get_show_analytics', { show: S.show }), a = r.data; if (!a) return absent(r, 'The numbers')
+    if (a.ready === false || !a.last_30_days) return `<p class="note">${esc(a.summary || 'The numbers aren\'t ready yet.')}</p>`
+    const week = (a.last_7_days?.confirmed || 0) / 7, month = (a.last_30_days.confirmed || 0) / 30, change = month ? Math.round((week / month - 1) * 100) : 0, tops = a.top_episodes_last_30_days || [], most = Math.max(1, ...tops.map((t) => t.downloads)), sure = [...tops].sort((x, y) => (y.confirmed || 0) - (x.confirmed || 0))[0], total = a.last_30_days.confirmed || 0, share = sure && total >= 20 ? Math.round((sure.confirmed || 0) / total * 100) : 0, doubt = tops.find((t) => (t.not_confirmed_yet || 0) > t.downloads / 2 && t.downloads > a.last_30_days.downloads / 4), old = [a.last_30_days, ...tops].some((x) => x.before_new_count > 0)
+    const pace = [['Last 24 hours', a.last_24_hours, 1], ['A day, last 7 days', a.last_7_days, 7], ['A day, last 30 days', a.last_30_days, 30]], high = Math.max(1, ...pace.map(([, x, of]) => (x?.downloads || 0) / of))
+    const legend = '<div class="key"><span><i></i>Confirmed</span><span><i class="p"></i>Not confirmed yet</span>' + (old ? '<span><i class="o"></i>Counted the older way</span>' : '') + '</div>'
+    const split = (x, of) => `<div class="bar"><i style="width:${(x.confirmed || 0) / of * 100}%"></i><i class="p" style="width:${(x.not_confirmed_yet || 0) / of * 100}%"></i>${x.before_new_count ? `<i class="o" style="width:${x.before_new_count / of * 100}%"></i>` : ''}</div>`
+    const place = (list, names) => `<ul class="bars">${(list || []).map((x) => `<li><div class="l"><span>${esc(names(x.name))}</span><b class="num">${n(x.share_percent)}%</b></div><div class="bar"><i style="width:${Number(x.share_percent) || 0}%"></i></div></li>`).join('')}</ul>`
+    const country = (code) => { try { return new Intl.DisplayNames([lang], { type: 'region' }).of(code) } catch { return code } }
+    return `<section><h1 style="margin-bottom:18px;max-width:22ch">${week * 7 < 50 && month * 30 < 200 ? 'Too few confirmed downloads to compare weeks yet' : Math.abs(change) < 10 ? 'This week is about your usual week' : change > 0 ? 'This week is above your usual week' : 'This week is below your usual week'}</h1><p style="margin:-6px 0 16px">${n(Math.round(week))} confirmed downloads a day in the last 7 days, and ${n(Math.round(month))} a day in the last 30.</p><ul class="bars">${pace.map(([l, v, of]) => `<li><div class="l"><span>${l}</span><b class="num">${n(Math.round((v?.downloads || 0) / of))}</b></div>${split(v || {}, high * of).replace('class="bar"', 'class="bar" style="height:22px"')}</li>`).join('')}</ul>${legend}</section>
+    <section>${kpis(a)}</section>
+    <section>${head('Top Episodes, Last 30 Days', legend)}<ul class="bars">${tops.map((t) => `<li><div class="l"><span>${esc(t.title || 'Deleted episode')}</span><b class="num">${n(t.downloads)}</b></div>${split(t, most)}</li>`).join('')}</ul>${doubt ? `<p style="margin-top:12px;max-width:68ch">Most downloads of ${esc(doubt.title || 'one episode')} aren't confirmed yet (${n(doubt.not_confirmed_yet)} of ${n(doubt.downloads)}), so don't count on that number.</p>` : ''}${share > 25 ? `<p style="margin-top:12px;max-width:68ch">${esc(sure.title || 'A deleted episode')} brought ${share}% of the month's confirmed downloads. Newer episodes have had less time, so compare them at the same age.</p>` : ''}</section>
+    <div class="two"><section>${head('Countries')}${place(a.top_countries_last_30_days, country)}</section><section>${head('Apps')}${place(a.top_apps_last_30_days, String)}</section></div>
+    <section><p class="sub" style="max-width:76ch">Up to ${esc(fmt(a.as_of, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}. Downloads not confirmed yet may not be real plays, and listeners, countries and apps include them. A listener is one internet address and app.</p><div class="acts">${copyBtn('Ask Claude What to Do Next', `Look at the numbers for "${a.show?.title || ''}". What are the two most useful things to do next, and why?`, true)}</div></section>`
+  }],
+  transcript: ['Transcript', () => {
+    const eps = episodes(); if (!eps.data) return absent(eps, 'The episode list')
+    const list = eps.data.episodes.filter((e) => e.has_transcript); if (!list.length) return '<p class="note">No episode has a transcript yet.</p>'
+    if (!list.some((e) => e.handle === S.ep)) S.ep = list[0].handle
+    const t = lines(S.ep), clips = ask('list_clips', { show: S.show, episode: S.ep }).data?.clips || [], ep = list.find((e) => e.handle === S.ep)
+    const tools = `<div class="two" style="gap:14px;align-items:end">${pickEpisode(list)}<label class="f">Find words<input type="search" id="find" data-find="1" value="${esc(S.find)}" placeholder="A word or a phrase"></label></div>`
+    if (t.state) return tools + `<section>${absent(t.state, 'The transcript')}</section>`
+    const talk = {}; for (const l of t.list) if (l.who) talk[l.who] = (talk[l.who] || 0) + Math.max(1, l.end - l.at)
+    const sum = Object.values(talk).reduce((a, b) => a + b, 0) || 1, people = Object.entries(talk).sort((a, b) => b[1] - a[1]), q = S.find.trim().toLowerCase()
+    const hits = t.list.filter((l) => (!q || l.text.toLowerCase().includes(q)) && (!S.who || l.who === S.who)), shown = hits.slice(0, S.all ? 2000 : 60)
+    const lit = (text) => { if (!q) return esc(text); let out = '', i = 0, low = text.toLowerCase(), j; while ((j = low.indexOf(q, i)) >= 0) { out += esc(text.slice(i, j)) + `<mark>${esc(text.slice(j, j + q.length))}</mark>`; i = j + q.length } return out + esc(text.slice(i)) }
+    const from = Number(S.from), to = Number(S.to), long = to - from, span = from < 0 ? '' : `<section class="plan" style="margin-top:20px"><div><h2>${to > 0 ? `New Short: ${clock(from)} to ${clock(to)}, ${clock(long)} long` : `New Short starts at ${clock(from)}`}</h2><p class="sub">${to > 0 ? long > 180 ? 'Longer than 3 minutes, the most a YouTube Short can be.' : 'Copy the request and paste it to Claude. It checks with you before it changes anything.' : 'Now press End Short on the last line.'}</p></div><div class="acts" style="margin:0">${to > 0 ? copyBtn('Copy Short Request', `Make a Short of "${ep?.title}" from ${clock(from)} to ${clock(to)}.`, true) : ''}<button class="btn" data-unpick="1">Clear</button></div></section>`
+    return `${tools}${span}<section>${head('Who Talks')}<ul class="bars">${people.slice(0, 6).map(([who, s], i) => `<li><div class="l"><span>${esc(who)}</span><b class="num">${Math.round(s / sum * 100)}%</b></div><div class="bar"><i class="${i ? 'p' : ''}" style="width:${s / sum * 100}%"></i></div></li>`).join('')}</ul></section>
+    <section>${head(q || S.who ? few(hits.length, 'line', 'lines') : 'Transcript', people.length > 1 ? `<div class="pick"><button data-set="who" data-val="" aria-pressed="${!S.who}">Everyone</button>${people.slice(0, 5).map(([w]) => `<button data-set="who" data-val="${esc(w)}" aria-pressed="${S.who === w}">${esc(w)}</button>`).join('')}</div>` : '')}
+    <ul class="said">${shown.map((l) => { const c = clips.find((x) => l.at >= secs(x.start) - 1 && l.at < secs(x.end)); const mine = from >= 0 && (to > 0 ? l.at >= from && l.at < to : l.at === from); return `<li class="${mine ? 'mine' : c ? 'hit' : ''}"><span class="at num">${clock(l.at)}</span><b>${esc(l.who)}</b><p>${lit(l.text)}${c ? `<span class="sub" style="display:block">In Short ${c.number}: ${esc(c.title || '')}</span>` : ''}</p><div class="do"><button data-card="${esc(l.text)}" data-by="${esc(l.who)}">Make Card</button><button data-copy="${esc(`"${l.text}" ${l.who ? l.who + ', ' : ''}${ep?.title} (${clock(l.at)})`)}">Copy Quote</button>${from >= 0 && to < 0 && l.at >= from ? `<button data-to="${l.end}">End Short</button>` : `<button data-from="${l.at}">Start Short</button>`}</div></li>` }).join('')}</ul>
+    ${hits.length > shown.length ? `<div class="acts"><button class="btn" data-set="all" data-val="1">Show All ${n(hits.length)} Lines</button></div>` : ''}${t.loading ? '<p class="sub">Still reading the rest.</p>' : ''}</section>`
+  }],
+  card: ['Pictures', () => {
+    const words = S.quote.trim(), eps = episodes().data?.episodes || [], ep = eps.find((e) => e.handle === S.ep), kinds = `<div class="pick" role="group" aria-label="What to make">${[['quote', 'Quote Card'], ['cover', 'Episode Cover']].map(([k, l]) => `<button data-set="kind" data-val="${k}" aria-pressed="${S.kind === k}">${l}</button>`).join('')}</div>`, isCover = S.kind === 'cover'
+    return `<div class="make"><section class="g"><h1>${isCover ? 'Make an Episode Cover' : 'Make a Quote Card'}</h1>${kinds}${isCover ? (eps.length ? pickEpisode(eps) : '') + `<label class="f">Words on the cover<textarea id="title" data-type="title" maxlength="120">${esc(S.title ?? ep?.title ?? '')}</textarea></label>` : ''}${words || isCover ? '' : '<p>Pick a line in the transcript, or type one here. Keep the words as they were said.</p><div class="acts" style="margin:0"><a class="btn main" href="#transcript">Pick a Line</a></div>'}
+      ${isCover ? '' : `<label class="f">Quote<textarea id="quote" data-type="quote" maxlength="320">${esc(S.quote)}</textarea></label><label class="f">Who said it<input type="text" id="by" data-type="by" value="${esc(S.by)}" maxlength="60"></label>`}
+      <div class="f" role="group" aria-label="Shape"><span>Shape</span><div class="pick">${Object.entries(SHAPES).map(([k, [l]]) => `<button data-set="shape" data-val="${k}" aria-pressed="${S.shape === k}">${l}</button>`).join('')}</div></div>
+      <div class="f" role="group" aria-label="Color"><span>Color</span><div class="sw">${LOOKS.map(([l, a, b], i) => `<button data-set="look" data-val="${i}" aria-label="${l}" aria-pressed="${Number(S.look) === i}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join('')}</div></div>
+      <div class="acts" style="margin:0">${downloads ? `<button class="btn main" data-save="1"${words || isCover ? '' : ' disabled'}>Save Picture</button>` : '<p class="sub">To save it, right-click the picture, or press and hold it.</p>'}</div>${isCover ? '<p class="sub">Square is 3,000 by 3,000, the size podcast apps ask for. Wide fits a video thumbnail. Save it, then add it to the episode in PodcastAI.</p>' : ''}</section>
+    <section><canvas id="canvas" data-keep="canvas" role="img" aria-label="${isCover ? 'Episode cover' : 'Quote card'}"></canvas></section></div>`
+  }],
+  script: ['Script', () => {
+    const said = S.script.trim() ? S.script.trim().split(/\s+/).length : 0, long = said / S.pace * 60, off = Math.round(long - S.fit)
+    return `<div class="make"><section class="g"><h1>Time a Script</h1><label class="f">Script<textarea id="script" data-type="script" style="min-height:230px" placeholder="Paste an intro, an ad or a whole script">${esc(S.script)}</textarea></label>
+      <label class="f">Pace: ${n(S.pace)} words a minute<input type="range" id="pace" data-type="pace" min="100" max="200" step="5" value="${Number(S.pace)}"></label>
+      <label class="f">Should last<select id="fit" data-set="fit">${[[15, '15 seconds'], [30, '30 seconds'], [60, 'One minute'], [90, '90 seconds'], [180, '3 minutes'], [600, '10 minutes']].map(([v, l]) => `<option value="${v}"${Number(S.fit) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></section>
+    <section class="g"><div style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><p class="big num" id="clock">${clock(long)}</p><p class="${said && off > 2 ? 'tag warn' : 'sub'}">${!said ? 'No words yet' : `${few(said, 'word', 'words')}, ${Math.abs(off) <= 2 ? 'just right' : off > 0 ? `${clock(off)} too long` : `${clock(-off)} to spare`}`}</p></div><button class="btn main" data-run="1"${said ? '' : ' disabled'}>${reading ? 'Stop' : 'Start Reading'}</button></div>
+      <div class="read" id="read" tabindex="0" aria-label="The script, large">${(S.script.match(/[^.?!\n]+[.?!]*/g) || ['Your words show here, large enough to read from.']).filter((s) => s.trim()).map((s) => `<p>${esc(s.trim())}</p>`).join('')}</div>
+      ${off > 2 && said ? copyBtn('Ask Claude to Trim It', `Trim this to ${S.fit} seconds at ${S.pace} words a minute. Keep every fact and required phrase:\n\n${S.script}`) : ''}</section></div>`
+  }],
+}
+/* ---- the quote card: drawn here, saved as a picture ---- */
+const SHAPES = { square: ['Square', 1080, 1080], tall: ['Tall', 1080, 1920], wide: ['Wide', 1600, 900] }
+const LOOKS = [['Lavender', '#dfdcff', '#5b45d1', '#1d1740'], ['Night', '#1b1440', '#a898ff', '#ffffff'], ['Tomato', '#ff5a3c', '#ffe3a3', '#2b0b04'], ['Mint', '#b9f0d4', '#0b6b4a', '#06281c'], ['Lemon', '#ffd84a', '#d62976', '#2a1600'], ['Paper', '#ffffff', '#111827', '#111827']]
+let downloads = null
+function drawCard () {
+  const el = $('canvas'); if (!el) return
+  const [, w, h] = SHAPES[S.shape], [, back, mark, ink] = LOOKS[S.look] || LOOKS[0], c = el.getContext('2d'), pad = 96, words = (S.quote.trim() || 'Your quote goes here').replace(/^["“]|["”]$/g, '')
+  const cover = S.kind === 'cover', big = cover && S.shape === 'square' ? 3000 / 1080 : 1
+  if (el.width !== Math.round(w * big) || el.height !== Math.round(h * big)) { el.width = Math.round(w * big); el.height = Math.round(h * big) }
+  c.setTransform(big, 0, 0, big, 0, 0)
+  if (cover) return drawCover(c, w, h, back, mark, ink)
+  const face = (size, weight) => `${weight} ${size}px Inter, system-ui, sans-serif`
+  c.fillStyle = back; c.fillRect(0, 0, w, h)
+  // the words' own shape as a sound wave: a longer word is a taller bar
+  const list = words.split(/\s+/), bars = 44, foot = h - pad, step = (w - pad * 2) / bars; c.fillStyle = mark
+  for (let i = 0; i < bars; i++) { const tall = 14 + Math.min(12, list[i % list.length].length) * 7 * (.55 + .45 * Math.sin(i * 1.7)); c.beginPath(); c.roundRect(pad + i * step, foot - 150 - tall / 2, step * .5, tall, step * .25); c.fill() }
+  const wrap = (size) => { c.font = face(size, 700); const out = ['']; for (const word of list) { const t = (out.at(-1) + ' ' + word).trim(); if (c.measureText(t).width > w - pad * 2 && out.at(-1)) out.push(word); else out[out.length - 1] = t } return out }
+  const room = h - pad * 2 - 330; let size = S.shape === 'wide' ? 104 : 124, rows = wrap(size); while (size > 34 && (rows.length * size * 1.14 > room || rows.some((t) => c.measureText(t).width > w - pad * 2))) rows = wrap(size -= 4)
+  c.fillStyle = mark; c.font = face(190, 700); c.fillText('“', pad - 10, pad + 134)
+  c.fillStyle = ink; c.font = face(size, 700); c.letterSpacing = '-0.02em'; const top = pad + 100 + Math.max(0, (room - rows.length * size * 1.14) / 2); rows.forEach((t, i) => c.fillText(t, pad, top + size * (.9 + i * 1.14))); c.letterSpacing = '0px'
+  const fit = (t, size, weight, max) => { c.font = face(size, weight); while (t.length > 2 && c.measureText(t).width > max) t = t.slice(0, -2).trimEnd() + '…'; return t }, show = now().show?.title || ''
+  c.fillText(fit(S.by, 38, 700, (w - pad * 2) / 2 - 20), pad, foot); const right = fit(show, 38, 500, (w - pad * 2) / (S.by ? 2 : 1) - 20); c.fillText(right, S.by ? w - pad - c.measureText(right).width : pad, foot)
+}
+/** An episode cover: the title as large as it fits, over a band of sound waves in the second color */
+function drawCover (c, w, h, back, mark, ink) {
+  const show = now().show?.title || '', ep = (episodes().data?.episodes || []).find((e) => e.handle === S.ep), words = String(S.title ?? ep?.title ?? '').trim() || show, pad = Math.round(Math.min(w, h) * .085), face = (size, weight) => { c.font = `${weight} ${size}px Inter, system-ui, sans-serif` }
+  c.fillStyle = back; c.fillRect(0, 0, w, h)
+  const band = h * (h > w ? .34 : .3), bars = Math.round(w / 42), step = w / bars; let seed = 7; for (const ch of words) seed = (seed * 31 + ch.codePointAt(0)) % 9973
+  c.fillStyle = mark
+  for (let i = 0; i < bars; i++) { const t = i / bars, tall = band * (.16 + .84 * Math.abs(Math.sin(t * 9 + seed) * Math.sin(t * 23 + seed * .7) * .6 + Math.sin(t * 4 + seed * .3) * .4)); c.beginPath(); c.roundRect(i * step + step * .19, h - tall, step * .62, tall + step, step * .31); c.fill() }
+  const small = Math.round(Math.min(w, h) * .042), clip = (t, max) => { while (t.length > 2 && c.measureText(t).width > max) t = t.slice(0, -2).trimEnd() + '…'; return t }
+  c.fillStyle = ink; face(small, 600); const no = String(ep?.number || ''); c.fillText(clip(show, w - pad * 2 - (no ? c.measureText(no).width + 40 : 0)), pad, pad + small * .8); if (no) c.fillText(no, w - pad - c.measureText(no).width, pad + small * .8)
+  const list = words.split(/\s+/), wide = w - pad * 2, room = h - band - pad * 2 - small * 1.6, wrap = (size) => { face(size, 800); const out = ['']; for (const word of list) { const t = (out.at(-1) + ' ' + word).trim(); if (c.measureText(t).width > wide && out.at(-1)) out.push(word); else out[out.length - 1] = t } return out }
+  c.letterSpacing = '-0.03em'; let size = Math.round(Math.min(w, h) * .19), rows = wrap(size); while (size > 28 && (rows.length * size * 1.04 > room || rows.some((t) => c.measureText(t).width > wide))) rows = wrap(size -= 3)
+  rows.forEach((t, i) => c.fillText(t, pad, pad + small * 2.3 + size * (.82 + i * 1.04))); c.letterSpacing = '0px'
+}
+async function saveCard () {
+  const blob = await new Promise((done) => $('canvas').toBlob(done, 'image/png'))
+  try { await downloads.save({ filename: `${S.kind}-${S.shape}.png`, data: blob }); say('Picture saved') } catch { say('The picture wasn\'t saved') }
+}
+/* ---- the script: the line to read now, at the chosen pace ---- */
+let reading = 0
+function run () {
+  if (reading) { clearInterval(reading); reading = 0; return draw() }
+  const from = Date.now(); reading = setInterval(step, 200); draw(); requestAnimationFrame(step)
+  function step () {
+    const box = $('read'), rows = [...box?.querySelectorAll('p') || []], done = (Date.now() - from) / 1000; let at = 0, on = -1
+    if (!rows.length) return run()
+    rows.forEach((p, i) => { const end = at + p.textContent.split(/\s+/).length / S.pace * 60; if (done >= at && done < end) on = i; p.className = done >= end ? 'done' : on === i ? 'on' : ''; at = end })
+    if (on < 0) return run()
+    $('clock').textContent = clock(at - done); if (box.dataset.on !== String(on)) { box.dataset.on = on; box.scrollTo({ top: rows[on].offsetTop - box.offsetTop - 60, behavior: 'smooth' }) }
+  }
+}
+/** The first day on the calendar: the start of this week, five weeks earlier or later for each press */
+const firstDay = () => { let start = 7; try { const l = new Intl.Locale(lang); start = (l.getWeekInfo?.() || l.weekInfo)?.firstDay || 7 } catch {} const at = Date.parse(dayKey(Date.now()) + 'T00:00:00Z'); return at - ((new Date(at).getUTCDay() - start + 7) % 7) * DAY + S.month * 35 * DAY }
+const kpis = (a) => `<div class="kpi">${[['last_7_days', 'Last 7 days'], ['last_30_days', 'Last 30 days'], ['all_time', 'All time']].map(([k, l]) => `<div><b class="num">${n(a[k]?.downloads)}</b><span class="sub">${l}${a[k]?.listeners ? `, ${few(a[k].listeners, 'listener', 'listeners')}` : ''}</span>${a[k]?.not_confirmed_yet ? `<span class="sub" style="display:block">${n(a[k].not_confirmed_yet)} not confirmed yet</span>` : ''}${a[k]?.before_new_count ? `<span class="sub" style="display:block">${n(a[k].before_new_count)} counted the older way</span>` : ''}</div>`).join('')}</div>`
+/** Fourteen days, each with its releases and posts */
+function strip (eps, list) {
+  const today = Date.parse(dayKey(Date.now()) + 'T00:00:00Z'), by = {}
+  for (const e of eps) if (e.publish_date) (by[dayKey(e.publish_date)] ||= []).unshift('')
+  for (const x of list) (by[dayKey(x.at)] ||= []).push(x.net)
+  return `<div class="strip">${Array.from({ length: 14 }, (_, i) => { const at = today + i * DAY, k = new Date(at).toISOString().slice(0, 10), on = by[k] || [], u = (o) => esc(new Intl.DateTimeFormat(lang, { timeZone: 'UTC', ...o }).format(at)); return `<a href="#calendar" data-day="${k}" class="${i ? '' : 'now'}${[0, 6].includes(new Date(at).getUTCDay()) && i ? ' we' : ''}" aria-label="${u({ weekday: 'long', day: 'numeric', month: 'long' })}, ${few(on.length, 'item', 'items')}"><span>${u({ weekday: 'short' })}</span><b class="num">${new Date(at).getUTCDate()}</b>${on.slice(0, 2).map((net) => net ? logo(net) : '<span class="dot" title="Episode release"><svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="var(--bg)"/></svg></span>').join('')}${on.length > 2 ? `<span>+${on.length - 2}</span>` : ''}</a>` }).join('')}</div>`
+}
+/** The episode as one line: its chapters, with its Shorts on them */
+function track (d, clips, on) {
+  const total = Math.max(1, secs(d.duration)), ch = d.chapters || []
+  return `<div class="track">${ch.map((c, i) => { const a = secs(c.at), b = i + 1 < ch.length ? secs(ch[i + 1].at) : total; return `<span class="c" title="${esc(c.at + ' ' + c.title)}" style="inset-inline-start:${a / total * 100}%;width:${Math.max(0, b - a) / total * 100}%">${esc(c.title)}</span>` }).join('')}${clips.map((c) => `<button data-clip="${c.number}" aria-pressed="${c === on}" aria-label="Short ${c.number}, ${esc(c.start)} to ${esc(c.end)}" style="inset-inline-start:${secs(c.start) / total * 100}%;width:${(secs(c.end) - secs(c.start)) / total * 100}%">${c.number}</button>`).join('')}</div><div class="scale num"><span>0:00</span><span>${esc(d.duration || '')}</span></div>`
+}
+function planner (clips, chosen, ep) {
+  const nets = Object.keys(NETS).filter((k) => k !== 'tiktok')
+  return `<div class="plan"><div><h2>Plan ${few(chosen.length, 'Short', 'Shorts')}</h2><p class="sub">This makes a plan. Nothing goes out until you press Schedule in PodcastAI.${chosen.length > S.days ? ` One Short goes out a day at most, so ${n(chosen.length)} take ${n(chosen.length)} days.` : ''}</p></div>
+  <div class="pick" role="group" aria-label="Where to post">${nets.map((k) => `<button data-net="${k}" aria-pressed="${S.nets.includes(k)}">${logo(k)}${NETS[k][0]}</button>`).join('')}</div>
+  <div class="g"><label class="f">Spread over<select id="days" data-set="days">${[[7, 'One week'], [14, 'Two weeks'], [30, '30 days']].map(([v, l]) => `<option value="${v}"${Number(S.days) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><label class="f">Time of day<input type="time" id="time" data-set="time" value="${esc(S.time)}"></label><label class="f">First day<input type="date" id="start" data-set="start" value="${esc(S.start || dayKey(Date.now() + DAY))}" min="${dayKey(Date.now())}"></label></div>
+  <div class="acts" style="margin:0">${mcp ? `<button class="btn main" id="make-plan" data-plan="1"${chosen.length && S.nets.length && !S.planning ? '' : ' disabled'}>${S.planning ? 'Making the Plan' : 'Make the Plan'}</button>` : copyBtn('Copy Plan Request', planWords(clips, chosen, ep), true)}</div>${S.problem ? `<p class="note warn">${esc(S.problem)}</p>` : ''}</div>${S.plan && S.plan.episode?.handle === S.ep ? planned() : ''}`
+}
+const planWords = (clips, chosen, ep) => `Plan Shorts ${clips.filter((c) => chosen.includes(c.id)).map((c) => c.number).join(', ')} of "${ep?.title}" on ${S.nets.map((k) => NETS[k][0]).join(', ')}, spread over ${Math.max(Number(S.days), chosen.length)} days from ${S.start || dayKey(Date.now() + DAY)}, at ${S.time}.`
+function planned () {
+  const p = S.plan, left = {}
+  for (const x of p.left_out || []) { const said = String(x.reason || '').replace(/[^.]*\b[a-z]+_[a-z_]+\b[^.]*\.?/g, '').trim(), k = (x.clip?.title || 'Short ' + x.clip?.number) + '\n' + said; (left[k] ||= []).push(NETS[x.network]?.[0] || x.network) }   // one line a Short, without tool names
+  return `<section class="plan"><div><h2>${few(p.posts?.length || 0, 'post', 'posts')} planned, not scheduled yet</h2><p class="sub">${esc(p.episode?.title || '')}${p.time_zone ? ', ' + esc(zoneName(p.time_zone)) : ''}. The link works for 24 hours.</p></div><div class="acts" style="margin:0">${link(p.plan_url, 'Check and Schedule in PodcastAI', true)}${S.tab === 'calendar' ? '' : '<a class="btn" href="#calendar">See on Calendar</a>'}<button class="btn" data-drop="1">Clear</button></div>${Object.keys(left).length ? `<div><h3>Left Out</h3>${Object.entries(left).slice(0, 12).map(([k, nets]) => `<p class="sub">${esc(k.split('\n')[0])} (${esc(nets.filter(Boolean).join(', '))}): ${esc(k.split('\n')[1])}</p>`).join('')}</div>` : ''}</section>`
+}
+
+/* ---- drawing ---- */
+function headline () {
+  const { shows, show } = now(), eps = episodes().data?.episodes || [], soon = eps.filter((e) => e.status === 'scheduled' && Date.parse(e.publish_date) > Date.now()).sort((a, b) => Date.parse(a.publish_date) - Date.parse(b.publish_date))[0]
+  const left = soon ? Math.max(0, Date.parse(soon.publish_date) - Date.now()) : 0, drafts = eps.filter((e) => e.status === 'draft').length, when = readAt || Date.parse(saved.saved_at)
+  const bar = `<div class="in top"><div class="show">${shows.length > 1 ? `<select id="show" data-set="show" aria-label="Show">${shows.map((s) => `<option value="${esc(s.handle)}"${s === show ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}</select>` : esc(show?.title || 'Podcast Desk')}</div><span class="live${met ? '' : ' old'}">${met || !ready || (mcp && busy) ? '<i></i>' + (met ? 'Live<span class="long"> from PodcastAI</span>' : 'Connecting') : when ? `<i></i>Saved ${esc(fmt(when, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}` : '<i></i>Not connected'}</span>${mcp ? '<button class="icon" data-refresh="1" aria-label="Refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button>' : ''}</div>`
+  if (S.tab !== 'today' || !show) return bar
+  return bar + `<div class="in hero"><div><h1>${esc(soon ? soon.title : eps.length ? 'Nothing is scheduled to go out' : show.title)}</h1><p>${soon ? `Goes out ${esc(day(soon.publish_date))} at ${esc(time(soon.publish_date))}.` : ''} ${drafts ? `${few(drafts, 'draft is', 'drafts are')} waiting.` : ''}</p></div>${soon ? `<div class="when num"><div><b>${Math.floor(left / DAY)}</b><span>days</span></div><div><b>${Math.floor(left / 36e5) % 24}</b><span>hours</span></div><div><b>${Math.floor(left / 6e4) % 60}</b><span>minutes</span></div></div>` : ''}</div>`
+}
+let pending = false
+function draw () { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; paint() }) } }
+function paint () {
+  const shows = ask('list_shows'), { show } = now(); if (show) S.show = show.handle
+  const eps = S.show ? episodes().data?.episodes || [] : []
+  // the episode the viewer chose, else the one this view is most use for
+  if (eps.length && !(S.mine && eps.some((e) => e.handle === S.ep))) S.ep = (eps.find((e) => S.mine && e.title === S.ep) || (['shorts', 'transcript'].includes(S.tab) && eps.find((e) => e.status === 'published' && e.has_transcript)) || coming(eps).find((e) => e.status === 'scheduled' || e.has_audio) || eps[0]).handle
+  morph($('top'), headline())
+  morph($('tabs'), Object.entries(VIEWS).map(([k, [l]]) => `<a href="#${k}"${k === S.tab ? ' aria-current="page"' : ''}>${l}</a>`).join(''))
+  let body; try { body = !show ? shows.data ? '<p class="note">There are no shows in this workspace yet.</p>' : shows.missing ? '<p class="note">This page reads PodcastAI through Claude. Open it in Claude with PodcastAI connected.</p>' : absent(shows, 'The show list') : VIEWS[S.tab][1]() } catch (error) { console.error(error); body = '<p class="note warn">This view didn\'t load. Refresh to try again.</p>' }
+  morph($('main'), body)
+  cover(); drawCard()
+}
+/** Makes el's inside match html, touching only what differs: what is typed, focused, scrolled or playing stays as it is */
+function morph (el, html) { const t = document.createElement('template'); t.innerHTML = html; same(el, t.content) }
+function same (a, b) {
+  const old = [...a.childNodes], fresh = [...b.childNodes]
+  fresh.forEach((x, i) => {
+    const y = old[i]
+    if (!y) return a.append(x)
+    if (y.nodeName !== x.nodeName || y.id !== x.id || y.dataset?.keep !== x.dataset?.keep) return y.replaceWith(x)
+    if (x.nodeType !== 1) { if (y.data !== x.data) y.data = x.data; return }
+    if (x.dataset.keep) return
+    for (const { name } of [...y.attributes]) if (!x.hasAttribute(name)) y.removeAttribute(name)
+    for (const { name, value } of x.attributes) if (y.getAttribute(name) !== value) y.setAttribute(name, value)
+    if (y.nodeName === 'TEXTAREA') { if (y !== document.activeElement && y.value !== x.value) y.value = x.value; return }
+    same(y, x)
+    if (y === document.activeElement) return
+    if (y.nodeName === 'SELECT' || (y.nodeName === 'INPUT' && y.type !== 'checkbox')) { if (y.value !== x.value) y.value = x.value } else if (y.nodeName === 'INPUT') y.checked = x.checked
+  })
+  old.slice(fresh.length).forEach((x) => x.remove())
+}
+/** The episode's own card from PodcastAI, with its cover and player, where the chat can show it */
+let shown = null, card = null, embed
+async function cover () {
+  const spot = $('cover'); if (spot === shown) return
+  shown = spot; try { card?.remove?.() } catch {} card = null
+  if (!spot || !mcp || !met) { shown = null; return }
+  try { embed ??= await claude.use('embed'); if (spot.isConnected) card = await embed?.render?.(spot, { server, tool: 'show_episode', input: { show: S.show, episode: S.ep } }) } catch {}
+}
+const say = (words) => { $('toast').innerHTML = `<div class="toast">${esc(words)}</div>`; clearTimeout(say.t); say.t = setTimeout(() => { $('toast').textContent = '' }, 3200) }
+const copy = async (words, done) => { try { await navigator.clipboard.writeText(words); say(done) } catch { say('Copying is blocked here. Tell Claude: ' + words) } }
+
+/* ---- pressing ---- */
+document.addEventListener('click', async (event) => {
+  const el = event.target.closest('button,[data-go],[data-day]'); if (!el) return
+  const d = el.dataset
+  if (d.copy) return copy(d.copy, d.copy.startsWith('"') ? 'Quote copied' : 'Copied. Paste it to Claude in the chat.')
+  if (d.card) { Object.assign(S, { quote: d.card.split(/(?<=[.?!])\s/).reduce((a, s) => (a && (a + ' ' + s).length > 180 ? a : a ? a + ' ' + s : s), ''), by: d.by, kind: 'quote' }); location.hash = 'card'; return draw() }
+  if (d.from) { S.from = Number(d.from); S.to = -1; say(`Starts at ${clock(S.from)}. Press End Short on the last line.`); return draw() }
+  if (d.to) { S.to = Number(d.to); draw(); return requestAnimationFrame(() => scrollTo({ top: 0 })) }
+  if (d.unpick) { S.from = S.to = -1; return draw() }
+  if (d.save) return saveCard()
+  if (d.run) return run()
+  if (d.post) { const c = (ask('list_clips', { show: S.show, episode: S.ep }).data?.clips || []), clip = c.find((x) => x.number === S.clip) || c[0], ep = episodes().data?.episodes.find((e) => e.handle === S.ep), mine = S.words[clip.id + S.net]; return copy(`Post Short ${clip.number} of "${ep?.title}" to ${NETS[S.net][0]}${mine ? ` with these words:\n\n${mine}` : ''}`, 'Copied. Paste it to Claude, then check the post before it goes out.') }
+  if (d.refresh) { for (const [k, a] of answers) if (!a.data) answers.delete(k); since = Date.now(); try { await mcp.invalidate(server) } catch {} return draw() }
+  if (d.day) { S.day = d.day; S.month = 0; return }
+  if (d.go) { S.ep = d.ep; S.mine = true; location.hash = d.go; return draw() }
+  if (d.clip) { S.clip = Number(d.clip); return draw() }
+  if (d.net) { S.nets = S.nets.includes(d.net) ? S.nets.filter((x) => x !== d.net) : [...S.nets, d.net]; return draw() }
+  if (d.month !== undefined) { S.month = d.month === '0' ? 0 : S.month + Number(d.month); S.day = ''; return draw() }
+  if (d.drop) { S.plan = null; return draw() }
+  if (d.plan) return makePlan()
+  if (d.set) { S[d.set] = d.val; if (d.set === 'ep') S.mine = true; draw() }
+})
+/** Makes the plan: it schedules nothing. One press, one call; a lost answer is never sent again by itself. */
+async function makePlan () {
+  if (S.planning) return
+  const clips = ask('list_clips', { show: S.show, episode: S.ep }).data?.clips || [], picked = clips.filter((c) => S.chosen[S.ep]?.includes(c.id)).map((c) => c.id)
+  S.planning = true; S.problem = ''; draw()
+  try {
+    const plan = (more) => mcp.callTool(server, 'plan_clip_posts', { show: S.show, episode: S.ep, networks: S.nets, clips: picked, over_days: Math.max(Number(S.days), picked.length), start: S.start || dayKey(Date.now() + DAY), time: S.time, ...more })
+    // the show's own time zone unless it has none: PodcastAI says so, having planned nothing, and the viewer's is used
+    S.plan = payloadOf(await plan().catch((error) => { if (error?.code === 'tool_error' && /time.?zone/i.test(error.message)) return plan({ time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone }); throw error }))
+    S.zone = S.plan?.time_zone || ''
+  } catch (error) { S.problem = why(error) + ' Nothing was scheduled.' }
+  S.planning = false; draw()
+}
+document.addEventListener('change', (event) => {
+  const el = event.target, d = el.dataset
+  if (d.pick) { const list = S.chosen[S.ep] ||= []; S.chosen[S.ep] = el.checked ? [...list, d.pick] : list.filter((x) => x !== d.pick); return draw() }
+  if (d.set) { S[d.set] = el.value; if (d.set === 'show' || d.set === 'ep') { S.from = S.to = -1; S.who = '' } if (d.set === 'show') { S.ep = S.zone = ''; S.mine = false; S.plan = null } if (d.set === 'ep') { S.mine = true; S.clip = 0; S.all = false; S.title = null } draw() }
+})
+let typing
+document.addEventListener('input', (event) => {
+  const el = event.target
+  if (el.dataset.type) S[el.dataset.type] = el.type === 'range' ? Number(el.value) : el.value; else if (el.dataset.words) S.words[el.dataset.words] = el.value; else if (el.dataset.find) S.find = el.value; else return
+  clearTimeout(typing); typing = setTimeout(draw, 220)
+})
+addEventListener('hashchange', () => { const t = location.hash.slice(1); if (VIEWS[t]) { S.tab = t; S.all = false; draw(); scrollTo(0, 0); requestAnimationFrame(inView) } })
+/** Brings the open tab into view on a narrow screen */
+const inView = () => { const a = $('tabs').querySelector('[aria-current]'); if (a) $('tabs').scrollLeft = a.offsetLeft - $('tabs').offsetLeft - 40 }
+setInterval(() => { if (!document.hidden) draw() }, 30e3)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - readAt > 300e3) { since = Date.now(); draw() } })
+
+/* ---- starting ---- */
+const wanted = location.hash.slice(1) || saved.view; if (VIEWS[wanted]) S.tab = wanted
+const keep = self.claude?.hot; keep?.snapshot?.(() => ({ S })); try { Object.assign(S, keep?.data?.S || {}) } catch {}
+draw(); requestAnimationFrame(inView)
+;(async () => {
+  try {
+    const slow = setTimeout(() => { ready = true; draw() }, 15e3)
+    mcp = self.claude?.use ? await claude.use('mcp') : null
+    clearTimeout(slow)
+    if (mcp) { const found = (await mcp.listTools().catch(() => null))?.servers || []; server = (found.find((s) => s.tools?.some((t) => t.name === 'list_shows')) || found.find((s) => /podcastai/i.test(s.server)))?.server || server }
+    downloads = self.claude?.use ? await claude.use('downloads') : null
+  } catch {}
+  ready = true; draw()
+})()
+}
+</script>
+</body>
+</html>

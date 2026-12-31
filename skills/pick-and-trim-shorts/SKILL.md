@@ -26,10 +26,21 @@ Read the words around it with `get_episode_transcript` before you recommend it. 
 ## 3. Trim It
 
 - Find the first and last words in the transcript. It gives the time each passage starts, not each word, so start or end where a passage starts when you can. If you have to guess a time, say so, and ask the user to check it.
+- If the user gives a start and end for a moment no Short covers, go to section 4.
 - Never cut into the middle of a sentence, or so that it changes what the person meant.
 - Tell the user the new start and end, then call `trim_clip`.
 
-## 4. Make the Video
+## 4. When No Short Covers the Moment They Want
+
+No tool adds a Short at a time the user chose. You can move one they aren't using.
+
+1. Read that part with `get_episode_transcript` and settle the start and end, as in section 3.
+2. Pick the lowest one in `list_clips` that has no video. Check with `get_clip_posts` that it isn't posted or scheduled anywhere. If every one is in use, say so and give the user the link to the episode in PodcastAI.
+3. Ask once, in one message: the new start and end with the first and last words, which Short you would move, and that it keeps its old title and loses its old place. Give its old start and end, so it can be moved back.
+4. After a yes, call `trim_clip` on it with the new start and end.
+5. Its title and the words written for its posts are about the old moment. If the user posts it, write new words and send them with the post.
+
+## 5. Make the Video
 
 - Ask for the shape if the user hasn't said: portrait for Shorts, Reels and TikTok, square, or landscape.
 - An episode with no video gets an audiogram instead. Don't ask for a shape; `list_clips` shows it as audiogram.

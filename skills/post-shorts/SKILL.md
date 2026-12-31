@@ -34,8 +34,10 @@ PodcastAI's tools call Shorts clips. Say "Shorts" to the user.
 ## 3. Settle the Time
 
 - If the user gave no time and `post_clip` shows a preview, make it for now. Nothing goes out until they press its button. Without a preview, post now only if the user said now.
-- To schedule, you need a date, a time and a time zone. If the zone isn't clear, ask.
-- Send the time with its offset, such as 2027-01-15T09:00:00-05:00. Pass time_zone too, such as America/New_York: PodcastAI shows the user the time in it.
+- To schedule, you need a date and a time. Don't open by asking for a time zone.
+- If you know the zone, from the user or from an answer that gave a time_zone for this show, send the time with its offset, such as 2027-01-15T09:00:00-05:00, and pass time_zone, such as America/New_York.
+- If you don't, send the time as the user said it, such as 2027-01-15T09:00. PodcastAI uses the show's own zone where it can. If it asks for a zone instead, ask the user once and send it again: nothing was scheduled.
+- PodcastAI shows the user the time and its zone before anything happens.
 
 ## 4. Show the Post
 
@@ -75,12 +77,15 @@ TikTok asks its own questions for every post, so it is posted in PodcastAI, not 
 
 `plan_clip_posts` makes a plan and schedules nothing. The user sees every post on a page in PodcastAI and presses Schedule once.
 
-1. Do section 1 for a few of the Shorts, and section 2 for any whose words need a fix. The plan uses the words saved in PodcastAI, so the user changes those there.
-2. Settle the platforms, the first day, the time of day, the time zone and how long to spread them. Ask only for what the user didn't say. For two weeks, pass 14 in over_days.
+1. Make the plan first, with the Shorts that are ready. Don't check each Short, make videos or ask about them before it: the plan leaves out any that can't go out, and says why. A plan costs nothing, and the user can ask for another.
+2. Ask first only if the user didn't say which platforms. For the rest, use what they said, or leave it out: the plan starts tomorrow, in the show's own time zone. For two weeks, pass 14 in over_days.
 3. Call `plan_clip_posts` once for each episode. Leave clips out for all of them, or pass them in the order to post.
-4. If the plan shows as a card in the chat, don't list the posts again: its button opens the page. If it doesn't, give the user the link, the first and last day, and how many posts there are. Either way, name every post that was left out, and why.
-5. Say that nothing is scheduled until they press Schedule. The link works for 24 hours, and only for them. You can't press it for them.
-6. When they say they pressed it, call `get_clip_plans` to check, then say what is scheduled.
+4. If the plan shows as a card in the chat, don't list the posts again: its button opens the page. If it doesn't, give the user the link, the first and last day, and how many posts there are. Either way, name every post that was left out, and why. If some need a video or words first, offer to make them and plan those next.
+5. The plan uses the words saved in PodcastAI. If you saw a quote nobody said or a wrong name, say so: the user changes the words there, before they press.
+6. Say that nothing is scheduled until they press Schedule. The link works for 24 hours, and only for them. You can't press it for them.
+7. When they say they pressed it, call `get_clip_plans` to check, then say what is scheduled.
+
+If the user wants to see posts on a calendar, use the `podcast-desk` skill.
 
 To stop a batch, find it with `get_clip_plans`, make sure it is the one the user means, then call `cancel_clip_plan`. It takes back only the posts still waiting. Posts already out stay up.
 

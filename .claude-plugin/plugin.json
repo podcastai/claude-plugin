@@ -1,7 +1,7 @@
 {
   "name": "podcastai",
   "displayName": "PodcastAI",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn one podcast episode into weeks of content. Create captioned Shorts, write show notes, publish your podcast, and schedule posts across YouTube, Instagram, LinkedIn, and X, directly from Claude.",
   "author": {
     "name": "PodcastAI",
@@ -26,6 +26,9 @@
     "show notes",
     "chapters",
     "publishing",
-    "analytics"
+    "analytics",
+    "dashboard",
+    "content calendar",
+    "quote cards"
   ]
 }
