@@ -48,7 +48,8 @@ If this app can't show pages, say so, and give the list anyway: it works in any 
 | "Um" and "uh" | Not by itself. The transcript has no time for each word, so they can only be cut by hand, by dragging across the sound |
 | Echo, wind, other voices or background noise | No. Offer PodcastAI's own editor |
 | One person louder than another | No. It changes the whole recording together |
-| Video | No, sound only |
+| Video | It opens an MP4 or MOV, but what it makes is sound only |
+| In Firefox | They can mark the parts, but Firefox can't make the file. Use Chrome, Edge, Safari or the Claude app |
 | Up to how long | 90 minutes on a computer, 20 on a phone |
 
 Say an edit is done only when the user tells you they saved it. You can't see what happens on the page, and nothing in PodcastAI has changed.

@@ -324,20 +324,20 @@ const VIEWS = {
   }],
   edit: ['Edit', () => {
     const eps = episodes().data?.episodes || [], ep = eps.find((x) => x.handle === S.ep), e = edits(), trailer = e.mode === 'trailer', d = S.ep ? ask('get_episode', { show: S.show, episode: S.ep }).data : null
-    const file = (kind, label, main) => `<label class="btn file${main ? ' main' : ''}">${label}<input type="file" id="file-${kind}" data-file="${kind}" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac"></label>`, wrong = soundError ? `<p class="note warn" role="alert">${esc(soundError)}</p>` : ''
+    const file = (kind, label, main) => `<label class="btn file${main ? ' main' : ''}">${label}<input type="file" id="file-${kind}" data-file="${kind}" accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.wav,.aac,.flac,.mp4,.mov"></label>`, wrong = soundError ? `<p class="note warn" role="alert">${esc(soundError)}</p>` : ''
     if (!E) return `<div class="make"><section class="g"><h1>Edit a Recording</h1><p>Cut parts out by their words, shorten long pauses, lower hum, even the loudness, add music, or make a trailer.</p>${eps.length ? pickEpisode(eps) : ''}<div class="acts" style="margin:0">${making ? '<span class="btn">Reading the Recording</span>' : file('main', 'Choose the Recording', true)}${d?.listen_url ? link(d.listen_url, 'Get This Episode\'s Audio') : ''}</div>${wrong}<p class="sub">The recording stays in this browser. Nothing is uploaded, and your own file isn't changed.</p></section>
       <section><ol class="how"><li><b>1</b><span>Choose the episode, so its transcript shows here, and the same recording from your device.</span></li><li><b>2</b><span>Press Cut beside the lines you don't want, or drag across the sound.</span></li><li><b>3</b><span>Make the file, listen, and save it. Then upload it in PodcastAI.</span></li></ol></section></div>`
     const parts = kept(), long = lengthOf(parts) + (trailer ? .3 * Math.max(0, parts.length - 1) : 0), t = S.ep ? lines(S.ep) : { list: [] }, off = d?.duration ? Math.abs(secs(d.duration) - E.length) : 0, saves = E.pauses.reduce((s, [a, b]) => s + Math.max(0, b - a - .6), 0), marks = trailer ? e.keep : e.cuts
     const tick = (key, label, note, able = true) => `<label class="tick"><input type="checkbox" id="on-${key}" data-on="${key}"${e[key] && able ? ' checked' : ''}${able ? '' : ' disabled'}><span><b>${label}</b><span class="sub">${note}</span></span></label>`
     const song = (kind, label) => `<div class="song"><span><b>${label}</b><span class="sub">${music[kind] ? `${esc(music[kind].name)}, ${clock(music[kind].length)}` : 'None'}</span></span>${music[kind] ? `<button class="btn" data-unsong="${kind}">Remove</button>` : file(kind, 'Choose')}</div>`
     const state = (l) => { const mid = (l.at + l.end) / 2, at = marks.findIndex(([a, b]) => mid >= a && mid < b); return at }
-    return `<section><div class="head"><div><h2>${esc(E.name)}</h2><p class="sub num">${clock(E.length)} now, ${clock(long)} after${trailer ? '' : `, ${clock(E.length - long)} shorter`}</p></div><div class="pick" role="group" aria-label="What to make"><button data-mode="cut" aria-pressed="${!trailer}">Cut Parts Out</button><button data-mode="trailer" aria-pressed="${trailer}">Make a Trailer</button></div></div>
+    return `<section><div class="head"><div><h2>${esc(E.name)}</h2><p class="sub num">${clock(E.length)} now, ${clock(long)} after${trailer ? '' : `, ${clock(E.length - long)} shorter`}</p></div><div class="pick" role="group" aria-label="What to make"><button data-mode="cut" aria-pressed="${!trailer}">Cut Parts Out</button><button data-mode="trailer" aria-pressed="${trailer}">Make a Trailer</button></div></div>${E.able ? '' : `<p class="note warn" role="alert">${cantSave}</p>`}
       <canvas id="wave" data-keep="wave" role="img" aria-label="The recording's sound. Pale parts are left out."></canvas>
       <div class="under"><button class="btn main" id="play" data-play="1"${parts.length ? '' : ' disabled'}>${playing ? 'Pause' : trailer ? 'Play the Trailer' : 'Play Without the Cuts'}</button><span class="num" id="at">${clock(E.at)}</span><input type="text" id="times" data-type="times" value="${esc(S.times)}" placeholder="0:00-0:12, 3:30-3:52" aria-label="${trailer ? 'Times to keep' : 'Times to cut'}"><button class="btn" data-times="1">${trailer ? 'Keep' : 'Cut'}</button></div>
       ${marks.length ? `<div class="pick marks">${marks.map(([a, b], i) => `<button data-unmark="${i}" aria-label="Put ${clock(a)} to ${clock(b)} back">${clock(a)} to ${clock(b)}<span aria-hidden="true">×</span></button>`).join('')}</div>` : `<p class="sub" style="margin-top:10px">${trailer ? 'Press Keep beside the lines to use. They play in the order you pick them.' : 'Drag across the sound, type times, or press Cut beside a line.'}</p>`}${ep?.has_transcript ? `<div class="acts">${copyBtn(trailer ? 'Ask Claude for the Best Minute' : 'Ask Claude What to Cut', `Read the transcript of "${ep.title}" and ${trailer ? 'choose the lines for a 60 second trailer, in the order they should play' : 'tell me what to cut: mic checks, false starts, repeats and anything off the subject'}. Give me the times on one line, such as 0:00-0:12, 3:30-3:52, so I can paste them into Edit on my Podcast Desk.`)}</div>` : ''}</section>
     <div class="side" data-edit="1"><section>${head('The Sound')}<div class="ticks">${tick('pauses', 'Shorten long pauses', trailer ? 'Not used in a trailer' : E.pauses.length ? `${few(E.pauses.length, 'pause', 'pauses')} over a second, ${clock(saves)} in all` : 'No pause is over a second', !trailer && E.pauses.length > 0)}${tick('hum', 'Lower the hum', E.hum ? `A steady ${E.hum} Hz hum was found` : 'No steady hum was found', E.hum > 0)}${tick('level', 'Even the loudness', `It is ${n(Math.round(E.loud))} LUFS now. Podcast apps expect about -16.`)}</div>${song('intro', 'Music before')}${song('outro', 'Music after')}
       <p class="sub" style="margin:10px 0 0">Music fades under the first and last three seconds. Use music you have the right to use.</p>
-      <div class="acts">${making ? `<div class="bar" style="flex:1;align-self:center" role="progressbar" aria-label="Making the file"><i id="make-bar" style="width:${making * 100}%"></i></div>` : `<button class="btn main" id="make-sound" data-make="1"${parts.length ? '' : ' disabled'}>Make the File</button>${file('main', 'Choose Another')}`}</div>${wrong}
+      <div class="acts">${making ? `<div class="bar" style="flex:1;align-self:center" role="progressbar" aria-label="Making the file"><i id="make-bar" style="width:${making * 100}%"></i></div>` : `<button class="btn main" id="make-sound" data-make="1"${parts.length && E.able ? '' : ' disabled'}>Make the File</button>${file('main', 'Choose Another')}`}</div>${wrong}
       ${E.made ? `<div class="plan"><div><h2>Ready: ${clock(E.made.length)}</h2><p class="sub">Loudness ${n(Math.round(E.made.loud))} LUFS. Listen before you use it.</p></div><audio id="made" data-keep="${esc(E.made.url)}" src="${esc(E.made.url)}" controls style="width:100%"></audio><div class="acts" style="margin:0">${downloads ? '<button class="btn main" data-savesound="1">Save Recording</button>' : '<p class="sub">Saving isn\'t available in this app. Open the page in Claude on the web or your computer.</p>'}${link(d?.app_url, 'Open in PodcastAI')}</div></div>` : ''}</section>
     <section>${head('By Its Words')}${pickEpisode(eps)}${off > 2 ? `<p class="note warn" style="margin-top:12px">This episode is ${esc(d.duration)} long in PodcastAI and your file is ${clock(E.length)}, so the lines may not match the sound. Listen before you cut.</p>` : ''}
       ${t.state ? `<div style="margin-top:14px">${t.state.error ? '<p class="note">This episode has no transcript. You can still drag across the sound or type times.</p>' : absent(t.state, 'The transcript')}</div>` : `<ul class="words">${t.list.slice(0, S.all ? 3000 : 80).map((l) => { const at = state(l); return `<li class="${at >= 0 ? trailer ? 'keep' : 'gone' : ''}"><span class="at num">${clock(l.at)}</span><p><b>${esc(l.who)}</b> ${esc(l.text)}</p><button ${at >= 0 ? trailer ? `data-unmark="${at}"` : `data-back="${l.at}" data-until="${l.end}"` : `data-mark="${l.at}" data-until="${l.end}"`}>${at >= 0 ? 'Undo' : trailer ? 'Keep' : 'Cut'}</button></li>` }).join('')}</ul>${t.list.length > 80 && !S.all ? `<div class="acts"><button class="btn" data-set="all" data-val="1">Show All ${n(t.list.length)} Lines</button></div>` : ''}`}</section></div>`
@@ -420,6 +420,7 @@ async function saveCard () {
 }
 /* ---- editing a recording: the sound stays in this browser, and a worker does the slow parts ---- */
 let E = null, making = 0, playing = null, drag = null, soundError = ''
+const cantSave = 'This browser can\'t make sound files. Open the page in Chrome, Edge, Safari or the Claude app. You can still mark the parts and see their times here.'
 const music = { intro: null, outro: null }
 const edits = () => S.edits[S.ep] ||= { mode: 'cut', cuts: [], keep: [], pauses: false, hum: true, level: true }
 const RATE = 48000
@@ -440,7 +441,7 @@ function soundWork () {
   const floats = (list, from, size) => list.map((c) => { const out = new Float32Array(size), part = c.subarray(from, from + size); for (let i = 0; i < part.length; i++) out[i] = part[i] / 32768; return out })
   function loudness (list) { const m = meter(list.length); for (let i = 0; i < list[0].length; i += 48000) m.add(floats(list, i, Math.min(48000, list[0].length - i))); return m.value() }
   const one = (list) => { if (list.length < 2) return list; let same = 0, all = 0; const [l, r] = list; for (let i = 0; i < l.length; i += 7) { same += Math.abs(l[i] - r[i]); all += Math.abs(l[i]) + Math.abs(r[i]) } return same < all * .002 ? [l] : [l, r] }
-  function load (m) {
+  async function load (m) {
     rate = m.rate; voice = one(m.sound)
     const size = voice[0].length, hop = rate / 100, frames = Math.ceil(size / hop), level = new Float32Array(frames), raw = new Float32Array(frames), columns = 1600, peaks = new Float32Array(columns), clean = chain([highpass(180), highpass(180)])
     for (let i = 0; i < size; i += hop * 100) {
@@ -457,7 +458,7 @@ function soundWork () {
     const power = (x, f) => { let re = 0, im = 0; for (let i = 0; i < x.length; i++) { const w = .5 - .5 * Math.cos(2 * Math.PI * i / x.length), p = 2 * Math.PI * f * i / rate; re += x[i] * w * Math.cos(p); im += x[i] * w * Math.sin(p) } return (re * re + im * im) / x.length ** 2 }
     const parts = spots.slice(0, 12).map(([, i]) => floats([voice[0]], i * hop, win * hop)[0]), rise = (f) => { let on = 0, near = 0; for (const x of parts) { on += power(x, f); near += (power(x, f - 8) + power(x, f + 8)) / 2 } return parts.length && db(on / parts.length) > -78 ? db(on) - db(near) : 0 }
     const hums = [50, 60].map((f) => [f, Math.max(rise(f), rise(f * 2))]).sort((a, b) => b[1] - a[1])[0]
-    postMessage({ id: m.id, ok: { length: size / rate, level, peaks, pauses, hum: hums[1] > 12 ? hums[0] : 0, loud: loudness(voice), channels: voice.length } }, [level.buffer, peaks.buffer])
+    postMessage({ id: m.id, ok: { length: size / rate, level, peaks, pauses, hum: hums[1] > 12 ? hums[0] : 0, loud: loudness(voice), channels: voice.length, able: await able(kind(voice.length)) } }, [level.buffer, peaks.buffer])
   }
   /** The new recording, a block at a time: the kept parts in order, with the music around them */
   function * flow (m, count) {
@@ -482,9 +483,11 @@ function soundWork () {
       yield { out, done: (at + n) / total }
     }
   }
+  const able = async (config) => typeof AudioEncoder !== 'undefined' && !!(await AudioEncoder.isConfigSupported(config).catch(() => ({}))).supported
+  const kind = (count) => ({ codec: 'mp4a.40.2', sampleRate: rate, numberOfChannels: count, bitrate: count > 1 ? 192000 : 128000 })
   async function make (m) {
-    const count = Math.max(voice.length, ...[m.intro, m.outro].filter(Boolean).map((s) => one(s).length)), config = { codec: 'mp4a.40.2', sampleRate: rate, numberOfChannels: count, bitrate: count > 1 ? 192000 : 128000 }
-    if (typeof AudioEncoder === 'undefined' || !(await AudioEncoder.isConfigSupported(config).catch(() => ({}))).supported) throw new Error('no-encoder')
+    const count = Math.max(voice.length, ...[m.intro, m.outro].filter(Boolean).map((s) => one(s).length)), config = kind(count)
+    if (!await able(config)) throw new Error('no-encoder')
     const ms = rate / 1000, tops = [], loud = meter(count)
     for (const { out, done } of flow(m, count)) { loud.add(out); for (let i = 0; i < out[0].length; i += ms) { let top = 0; for (const x of out) for (let j = i; j < i + ms && j < x.length; j++) top = Math.max(top, Math.abs(x[j])); tops.push(top) } postMessage({ id: m.id, done: done * .45 }) }
     const was = loud.value(), gain = m.level && was > -70 ? 10 ** (Math.max(-24, Math.min(24, -16 - was)) / 20) : 1, most = 10 ** (-1.5 / 20)
@@ -586,7 +589,7 @@ async function makeSound () {
   try {
     const made = await work({ parts, gap: e.mode === 'trailer' ? .3 : 0, hum: e.hum ? E.hum : 0, level: e.level, intro: music.intro?.list, outro: music.outro?.list, under: 3 }, [], (d) => { making = Math.max(.01, d); const b = $('make-bar'); if (b) b.style.width = d * 100 + '%' })
     const file = new Blob([made.file], { type: 'audio/mp4' }); E.made = { ...made, file, url: URL.createObjectURL(file) }
-  } catch (error) { soundError = error.message === 'no-encoder' ? 'This browser can\'t save sound files. Open the page in Chrome, Edge, Safari or the Claude app.' : 'The file wasn\'t made. Try again, or try a shorter recording.' }
+  } catch (error) { soundError = error.message === 'no-encoder' ? cantSave : 'The file wasn\'t made. Try again, or try a shorter recording.' }
   making = 0; draw()
 }
 async function saveSound () {
