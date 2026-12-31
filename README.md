@@ -36,11 +36,16 @@ Explore downloads, top episodes, listening apps and the countries your listeners
 
 Open the Podcast Desk, a live page inside Claude. See what each episode needs before release, compare Shorts, plan two weeks of posts on a calendar, chart your downloads, pick a moment for a new Short, make quote cards and episode covers, and time a script.
 
+### Edit a Recording
+
+Cut parts out by their words, shorten long pauses, lower a hum, even the loudness, add music or make a trailer. You choose the recording on your own device and it stays in your browser. Save the new file, then upload it in PodcastAI.
+
 ## Try asking Claude
 
 - "Open my Podcast Desk."
 - "Make a quote card from the best line in my latest episode."
 - "Make a cover for my latest episode."
+- "What should I cut from my latest recording? Open the editor for me."
 - "Find three moments from my latest interview that would make great Shorts."
 - "Where did my latest guest explain how they landed their first customer? Give me the exact quote."
 - "Write a stronger episode title and create timestamped chapters."
@@ -67,7 +72,7 @@ Requires a paid PodcastAI subscription. To post to social, connect your accounts
 - The plugin connects only to PodcastAI, at `https://app.podcastai.com`. It holds no password or key, and runs no code on your computer.
 - The Podcast Desk is a page that opens in Claude. It reads PodcastAI through your own connection, after you allow it, and sends nothing anywhere else.
 - PodcastAI receives what Claude sends to do your work, such as a new title, a transcript search or the words of a post. Posts you approve go to the social accounts you connected.
-- The rest of the plugin is seven written guides for Claude: Podcast Desk, Launch an Episode, Write Episode Details, Pick and Trim Shorts, Post Shorts, Publish an Episode and Review Podcast Performance.
+- The rest of the plugin is eight written guides for Claude: Podcast Desk, Edit a Recording, Launch an Episode, Write Episode Details, Pick and Trim Shorts, Post Shorts, Publish an Episode and Review Podcast Performance.
 
 ## Help
 
